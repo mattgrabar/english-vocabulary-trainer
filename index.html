@@ -590,7 +590,7 @@ input[type=text],input:not([type]){font-size:16px;border-radius:.75rem}
         <button onclick="closeCourseModal()" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-all"><span aria-hidden="true">✕</span></button>
       </div>
       <div id="cm-body" class="p-4 overflow-y-auto flex-1 custom-scrollbar space-y-3"></div>
-      <input type="file" id="file-input" accept=".docx,.txt,.json,text/plain,application/json,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden onchange="onFilePicked(this)">
+      <input type="file" id="file-input" accept=".txt,text/plain" multiple hidden onchange="onFilePicked(this)">
     </div>
   </div>
 
@@ -965,134 +965,7 @@ input[type=text],input:not([type]){font-size:16px;border-radius:.75rem}
       flash(`Добавлено: ${r.added}` + (r.merged ? `, объединено: ${r.merged}` : '') + (r.skipped ? `, пропущено (не распознано): ${r.skipped}` : ''), r.added + r.merged > 0);
     }
 
-    // ---- Import from Word (.docx), text (.txt) or a shared course ----
-    const decodeXml = t => t.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
-
-    // Minimal DEFLATE decoder — used when the browser has no DecompressionStream (older Safari / Android WebView)
-    function inflateRaw(data) {
-      let pos = 0, bb = 0, bc = 0, out = new Uint8Array(Math.max(data.length * 4, 1024)), op = 0;
-      const need = n => { if (op + n > out.length) { const t = new Uint8Array(Math.max(out.length * 2, op + n)); t.set(out); out = t; } };
-      const bits = n => { while (bc < n) { if (pos >= data.length) throw new Error('файл повреждён'); bb |= data[pos++] << bc; bc += 8; } const v = bb & ((1 << n) - 1); bb >>>= n; bc -= n; return v; };
-      const build = lengths => {
-        const count = new Uint16Array(16), symbol = new Uint16Array(lengths.length), offs = new Uint16Array(16);
-        lengths.forEach(l => count[l]++); count[0] = 0;
-        for (let i = 1; i < 16; i++) offs[i] = offs[i - 1] + count[i - 1];
-        lengths.forEach((l, s) => { if (l) symbol[offs[l]++] = s; });
-        return { count, symbol };
-      };
-      const decode = h => {
-        let code = 0, first = 0, index = 0;
-        for (let len = 1; len < 16; len++) {
-          code |= bits(1); const cnt = h.count[len];
-          if (code - cnt < first) return h.symbol[index + (code - first)];
-          index += cnt; first = (first + cnt) << 1; code <<= 1;
-        }
-        throw new Error('файл повреждён');
-      };
-      const LB = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
-      const LE = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
-      const DB = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
-      const DE = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
-      let fixedL = null, fixedD = null, last;
-      do {
-        last = bits(1); const type = bits(2);
-        if (type === 0) {
-          bb = 0; bc = 0; const len = data[pos] | (data[pos + 1] << 8); pos += 4;
-          need(len); out.set(data.subarray(pos, pos + len), op); op += len; pos += len;
-        } else if (type === 1 || type === 2) {
-          let hl, hd;
-          if (type === 1) {
-            if (!fixedL) { const l = []; for (let i = 0; i < 288; i++) l.push(i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8); fixedL = build(l); fixedD = build(new Array(30).fill(5)); }
-            hl = fixedL; hd = fixedD;
-          } else {
-            const nlen = bits(5) + 257, ndist = bits(5) + 1, ncode = bits(4) + 4;
-            const ord = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15], cl = new Array(19).fill(0);
-            for (let i = 0; i < ncode; i++) cl[ord[i]] = bits(3);
-            const ch = build(cl), lens = [];
-            while (lens.length < nlen + ndist) {
-              const s = decode(ch);
-              if (s < 16) lens.push(s);
-              else { let rep, val = 0; if (s === 16) { val = lens[lens.length - 1]; rep = 3 + bits(2); } else if (s === 17) rep = 3 + bits(3); else rep = 11 + bits(7); while (rep--) lens.push(val); }
-            }
-            hl = build(lens.slice(0, nlen)); hd = build(lens.slice(nlen));
-          }
-          for (;;) {
-            const s = decode(hl);
-            if (s < 256) { need(1); out[op++] = s; }
-            else if (s === 256) break;
-            else {
-              const li = s - 257, len = LB[li] + bits(LE[li]), di = decode(hd), dist = DB[di] + bits(DE[di]);
-              need(len); for (let k = 0; k < len; k++) { out[op] = out[op - dist]; op++; }
-            }
-          }
-        } else throw new Error('файл повреждён');
-      } while (!last);
-      return out.subarray(0, op);
-    }
-
-    async function readZipEntry(buf, wanted) {
-      const v = new DataView(buf), u8 = new Uint8Array(buf);
-      if (u8.length > 4 && u8[0] === 0xD0 && u8[1] === 0xCF) throw new Error('это старый формат .doc — откройте файл в Word и сохраните как .docx');
-      let eocd = -1;
-      for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-      if (eocd < 0) throw new Error('это не .docx файл');
-      let pos = v.getUint32(eocd + 16, true);
-      const count = v.getUint16(eocd + 10, true), dec = new TextDecoder();
-      for (let n = 0; n < count; n++) {
-        if (v.getUint32(pos, true) !== 0x02014b50) break;
-        const method = v.getUint16(pos + 10, true), csize = v.getUint32(pos + 20, true);
-        const nl = v.getUint16(pos + 28, true), el = v.getUint16(pos + 30, true), cl = v.getUint16(pos + 32, true), off = v.getUint32(pos + 42, true);
-        const name = dec.decode(u8.subarray(pos + 46, pos + 46 + nl));
-        if (wanted instanceof RegExp ? wanted.test(name) : name === wanted) {
-          const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true);
-          const data = u8.subarray(start, start + csize);
-          if (method === 0) return dec.decode(data);
-          if (method !== 8) throw new Error('неподдерживаемое сжатие');
-          let out = null;
-          if (typeof DecompressionStream !== 'undefined') {
-            try { out = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); } catch (_) { out = null; }
-          }
-          if (!out) out = inflateRaw(data);
-          return dec.decode(out);
-        }
-        pos += 46 + nl + el + cl;
-      }
-      throw new Error('в файле нет текста документа');
-    }
-
-    // Turns Word XML into plain lines: table rows -> "cell1<TAB>cell2", paragraphs -> one line each
-    function docxXmlToText(xml) {
-      const lines = []; let tblDepth = 0, row = null, cell = null, par = null, inT = false, inTabs = 0;
-      const re = /<(\/?)w:([A-Za-z]+)\b([^>]*?)(\/?)>|([^<]+)/g; let m;
-      const endPar = () => { if (par === null) return; const t = par; par = null; if (cell) cell.push(t.replace(/\n/g, ' ')); else if (!tblDepth) t.split('\n').forEach(x => lines.push(x)); };
-      while ((m = re.exec(xml))) {
-        if (m[5] !== undefined) { if (inT && par !== null) par += decodeXml(m[5]); continue; }
-        const close = m[1] === '/', name = m[2], self = m[4] === '/';
-        if (name === 'p') { if (close) endPar(); else if (!self) par = ''; }
-        else if (name === 't') { inT = !close && !self; }
-        else if (name === 'tabs') { inTabs += close ? -1 : (self ? 0 : 1); }
-        else if (name === 'tab') { if (self && !inTabs && par !== null) par += '\t'; }
-        else if (name === 'br') { if (par !== null) par += '\n'; }
-        else if (name === 'noBreakHyphen') { if (par !== null) par += '-'; }
-        else if (name === 'tbl') { tblDepth += close ? -1 : 1; }
-        else if (name === 'tr' && tblDepth === 1) {
-          if (!close) row = [];
-          else if (row) {
-            const cells = row.filter((x, i) => !(i === 0 && /^(\d+[.)]?|№|#)$/.test(x))).filter(x => x && !/^[\[\/].*[\]\/]$/.test(x));
-            if (cells.length >= 2) lines.push(cells[0] + '\t' + cells.slice(1).join(', '));
-            else if (cells.length === 1) lines.push(cells[0]);
-            row = null;
-          }
-        }
-        else if (name === 'tc' && tblDepth === 1) {
-          if (!close) cell = []; else if (row && cell) { row.push(cell.join(' ').replace(/\s+/g, ' ').trim()); cell = null; }
-        }
-      }
-      return lines.join('\n');
-    }
-
-    const COURSE_FILE_TYPE = 'english-vocabulary-course';
-    const COURSE_BACKUP_TYPE = 'english-vocabulary-courses';
+    // ---- Transfer courses in TXT files ----
     let fileTarget = null;
 
     function pickFile(courseId) {
@@ -1131,7 +1004,7 @@ input[type=text],input:not([type]){font-size:16px;border-radius:.75rem}
 
     function filePanel() {
       return `<div id="file-panel" class="panel"><div class="lbl">Файлы курсов</div>
-        <div class="text-xs text-slate-400">Загрузите документ Word (.docx), список слов (.txt) или файл, полученный при экспорте курсов. Для списка подойдут строки «word — перевод» или таблица из двух столбцов.</div>
+        <div class="text-xs text-slate-400">Загрузите TXT с кодом переноса, чтобы добавить один курс или сразу все курсы.</div>
         <div class="course-actions">
           <button type="button" class="btn btn-primary" onclick="pickFile(null)">Загрузить файл</button>
           <button type="button" id="export-all" class="btn btn-ghost" onclick="exportAllCourses()">Экспорт всех курсов</button>
@@ -1139,65 +1012,39 @@ input[type=text],input:not([type]){font-size:16px;border-radius:.75rem}
     }
 
     async function importFile(file, targetId) {
-      const ext = file.name.split('.').pop().toLowerCase();
-      let text, courseFile;
+      if (!/\.txt$/i.test(file.name)) return { ok: false, msg: 'Выберите TXT с кодом переноса' };
+      let courses;
       try {
-        if (ext === 'docx') text = docxXmlToText(await readZipEntry(await file.arrayBuffer(), /^word\/document\d*\.xml$/));
-        else if (ext === 'txt' || ext === 'json') {
-          const bytes = await file.arrayBuffer();
-          text = new TextDecoder().decode(bytes);
-          if (ext === 'json' || /\.course\.txt$/i.test(file.name) || text.trimStart().startsWith('{')) {
-            courseFile = readCourseFile(text);
-          } else if (text.includes('\uFFFD')) {
-            text = new TextDecoder('windows-1251').decode(bytes);
-          }
-        }
-        else if (ext === 'doc') return { ok: false, msg: 'Старый формат .doc не поддерживается — откройте файл в Word и сохраните как .docx' };
-        else return { ok: false, msg: 'Выберите документ .docx, список .txt или файл курса' };
+        courses = readCourseTransfer(await file.text());
       } catch (e) {
         return { ok: false, msg: 'Не удалось прочитать файл: ' + e.message };
       }
 
-      if (courseFile?.courses) {
-        if (targetId) return { ok: false, msg: 'Чтобы загрузить все курсы из файла, вернитесь в список курсов и нажмите «Загрузить файл».' };
-        return importCourseBackup(courseFile.courses);
+      if (!targetId) return importCourseBackup(courses);
+      if (courses.length !== 1) {
+        return { ok: false, msg: 'Чтобы загрузить все курсы из файла, вернитесь в список курсов и нажмите «Загрузить файл».' };
       }
-      const sharedCourse = courseFile?.course;
-      const name = sharedCourse?.name || file.name.replace(/\.[^.]+$/, '').trim().slice(0, 40) || 'Новый курс';
-      const previous = targetId
-        ? store.courses.find(c => c.id === targetId)
-        : store.courses.find(c => c.name.toLowerCase() === name.toLowerCase());
-      if (targetId && !previous) return { ok: false, msg: 'Курс для загрузки был удалён' };
-
-      const course = previous
-        ? { ...previous, words: previous.words.map(w => ({ en: w.en, ru: [...w.ru] })) }
-        : { id: uid(), name, words: [] };
-      const result = sharedCourse ? mergeSharedWords(course, sharedCourse.words) : addLines(course, text);
-      if (!sharedCourse && !result.added && !result.merged) {
-        return { ok: false, msg: 'В файле не найдено слов. Используйте строки «word — перевод» или таблицу из двух столбцов.' };
-      }
-
-      const next = previous
-        ? { ...store, courses: store.courses.map(c => c === previous ? course : c) }
-        : { courses: [...store.courses, course], selected: [...store.selected, course.id] };
+      const previous = store.courses.find(c => c.id === targetId);
+      if (!previous) return { ok: false, msg: 'Курс для загрузки был удалён' };
+      const course = { ...previous, words: previous.words.map(w => ({ en: w.en, ru: [...w.ru] })) };
+      const { added, merged } = mergeSharedWords(course, courses[0].words);
+      const next = { ...store, courses: store.courses.map(c => c === previous ? course : c) };
       if (!saveStore(next)) return { ok: false, msg: 'Браузер не смог сохранить курс. Проверьте, доступно ли хранилище сайта.' };
       store = next;
-
-      const details = [ `Добавлено слов: ${result.added}` ];
-      if (result.merged) details.push(`обновлено слов: ${result.merged}`);
-      if (result.skipped) details.push(`пропущено строк: ${result.skipped}`);
-      return { ok: true, id: course.id, msg: `Курс «${course.name}». ${details.join(', ')}.` };
+      return { ok: true, id: course.id, msg: `Курс «${course.name}». Добавлено слов: ${added}, обновлено: ${merged}.` };
     }
 
-    function readCourseFile(text) {
+    function readCourseTransfer(text) {
       let data;
-      try { data = JSON.parse(text); }
-      catch (_) { throw new Error('файл курсов повреждён'); }
-      if (data?.version === 1 && data.type === COURSE_FILE_TYPE) return { course: readCourse(data.course) };
-      if (data?.version === 1 && data.type === COURSE_BACKUP_TYPE && Array.isArray(data.courses)) {
-        return { courses: data.courses.map(readCourse) };
+      try {
+        const binary = atob(text.replace(/\s+/g, ''));
+        const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+        data = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+      } catch (_) {
+        throw new Error('не удалось прочитать код переноса Base64');
       }
-      throw new Error('выберите файл, полученный через «Поделиться курсом» или «Экспорт всех курсов»');
+      if (data?.v !== 1 || !Array.isArray(data.courses)) throw new Error('неподдерживаемый код переноса курсов');
+      return data.courses.map(readCourse);
     }
 
     function readCourse(course) {
@@ -1234,7 +1081,8 @@ input[type=text],input:not([type]){font-size:16px;border-radius:.75rem}
       }
       if (!saveStore(next)) return { ok: false, msg: 'Браузер не смог сохранить курсы. Проверьте, доступно ли хранилище сайта.' };
       store = next;
-      return { ok: true, msg: `Курсы из файла загружены. Добавлено: ${added}, объединено по названию: ${merged}.` };
+      const id = courses.length === 1 ? existing.get(courses[0].name.toLowerCase()).id : null;
+      return { ok: true, id, msg: `Курсы загружены. Добавлено: ${added}, объединено по названию: ${merged}.` };
     }
 
     function mergeSharedWords(course, incoming) {
@@ -1259,9 +1107,7 @@ input[type=text],input:not([type]){font-size:16px;border-radius:.75rem}
     }
 
     function exportAllCourses() {
-      const courses = store.courses.map(({ name, words }) => ({ name, words }));
-      const data = { type: COURSE_BACKUP_TYPE, version: 1, courses };
-      const file = new File([JSON.stringify(data, null, 2)], 'english-vocabulary-courses.json', { type: 'application/json' });
+      const file = new File([makeCode()], 'english-vocabulary-courses.txt', { type: 'text/plain' });
       downloadCourseFile(file);
       flash('Файл со всеми курсами скачан.', true);
     }
@@ -1269,9 +1115,8 @@ input[type=text],input:not([type]){font-size:16px;border-radius:.75rem}
     async function shareCourse(id) {
       const course = store.courses.find(c => c.id === id);
       if (!course) return;
-      const payload = { type: COURSE_FILE_TYPE, version: 1, course: { name: course.name, words: course.words } };
       const name = course.name.replace(/[<>:"/\\|?*\x00-\x1f]/g, '-').trim();
-      const file = new File([JSON.stringify(payload, null, 2)], `course-${name}.course.txt`, { type: 'text/plain' });
+      const file = new File([makeCode([course])], `course-${name}.course.txt`, { type: 'text/plain' });
       const shareData = { files: [file] };
       try {
         if (navigator.share && navigator.canShare?.(shareData)) {
@@ -1307,7 +1152,14 @@ input[type=text],input:not([type]){font-size:16px;border-radius:.75rem}
       return h + `<div id="sync-msg" class="msg"></div></div>`;
     }
     function showSync(mode) { cm.sync = cm.sync === mode ? null : mode; renderCourseModal(); }
-    function makeCode() { return btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, courses: store.courses })))); }
+    function makeCode(courses = store.courses) {
+      const bytes = new TextEncoder().encode(JSON.stringify({ v: 1, courses }));
+      const chunks = [];
+      for (let i = 0; i < bytes.length; i += 8192) {
+        chunks.push(String.fromCharCode(...bytes.subarray(i, i + 8192)));
+      }
+      return btoa(chunks.join(''));
+    }
     function copyCode() {
       const ta = document.getElementById('sync-text');
       const done = () => flash('Код скопирован', true, 'sync-msg');
@@ -1315,26 +1167,13 @@ input[type=text],input:not([type]){font-size:16px;border-radius:.75rem}
       try { navigator.clipboard.writeText(ta.value).then(done, fallback); } catch (_) { fallback(); }
     }
     function importCode() {
-      const raw = document.getElementById('sync-text').value.trim();
-      let data;
-      try { data = JSON.parse(raw); } catch (_) { try { data = JSON.parse(decodeURIComponent(escape(atob(raw.replace(/\s+/g, ''))))); } catch (__) {} }
-      if (!data || !Array.isArray(data.courses)) return flash('Не удалось прочитать код', false, 'sync-msg');
-      let newCourses = 0, newWords = 0;
-      data.courses.forEach(ic => {
-        if (!ic || typeof ic.name !== 'string' || !Array.isArray(ic.words)) return;
-        let c = store.courses.find(x => x.name.toLowerCase() === ic.name.trim().toLowerCase());
-        if (!c) { c = { id: uid(), name: ic.name.trim().slice(0, 40), words: [] }; store.courses.push(c); store.selected.push(c.id); newCourses++; }
-        ic.words.forEach(iw => {
-          if (!iw || typeof iw.en !== 'string' || !Array.isArray(iw.ru)) return;
-          const ru = iw.ru.map(r => String(r).trim()).filter(Boolean); const en = iw.en.trim();
-          if (!en || !ru.length) return;
-          const w = c.words.find(x => x.en.toLowerCase() === en.toLowerCase());
-          if (!w) { c.words.push({ en, ru }); newWords++; }
-          else ru.forEach(r => { if (!w.ru.some(x => norm(x) === norm(r))) { w.ru.push(r); newWords++; } });
-        });
-      });
-      saveStore(); cm.sync = null; renderCourseModal(); renderSetupCourses();
-      flash(`Загружено: новых курсов — ${newCourses}, новых слов и переводов — ${newWords}`, true);
+      let courses;
+      try { courses = readCourseTransfer(document.getElementById('sync-text').value); }
+      catch (error) { return flash(error.message, false, 'sync-msg'); }
+      const result = importCourseBackup(courses);
+      if (!result.ok) return flash(result.msg, false, 'sync-msg');
+      cm.sync = null; renderCourseModal(); renderSetupCourses();
+      flash(result.msg, true);
     }
 
     renderSetupCourses();
@@ -1541,7 +1380,7 @@ input[type=text],input:not([type]){font-size:16px;border-radius:.75rem}
       { target: '#direction-picker', title: 'Выберите направление перевода', text: 'Переводите на английский, на русский или тренируйте оба направления вперемешку.' },
       { target: '#count-picker', title: 'Настройте длину тренировки', text: 'Выберите количество слов или введите своё число. Тест запускается кнопкой «Начать тренировку» ниже.' },
       { view: 'dictionary', target: '#dict-search', title: 'Посмотрите список слов', text: 'Кнопка «Список слов» вверху открывает словарь выбранных курсов. Ищите слово или перевод, нажмите 🔊 для произношения.' },
-      { view: 'courses', target: '#file-panel', title: 'Загрузите курс из файла', text: 'Откройте «Управление» и нажмите «Загрузить файл». Выберите документ Word, список TXT или файл курса, который вам прислали.' },
+      { view: 'courses', target: '#file-panel', title: 'Загрузите курсы из TXT', text: 'Откройте «Управление» и нажмите «Загрузить файл». Подойдёт TXT, полученный через «Поделиться» или «Экспорт всех курсов».' },
       { view: 'courses', target: '#managed-courses .course-card', title: 'Поделитесь одним курсом', text: 'Нажмите «Поделиться» рядом с нужным курсом. Отправьте файл через меню устройства или прикрепите скачанный файл к сообщению. Получатель сможет загрузить его в «Управлении».' },
       { view: 'editor', target: '#course-editor', title: 'Добавляйте и редактируйте слова', text: 'Кнопка «Слова» открывает редактор курса. Добавляйте слова по одному, вставляйте списком или загружайте их из файла.' },
       { view: 'courses', target: '#export-all', title: 'Перенесите все курсы одним файлом', text: 'Нажмите «Экспорт всех курсов». На другом устройстве откройте «Управление» и выберите этот файл через «Загрузить файл».' },
