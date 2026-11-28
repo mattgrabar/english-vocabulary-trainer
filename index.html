@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
+  <title>English Vocabulary Trainer</title>
+  <style>
+*,::before,::after{box-sizing:border-box;border:0 solid #e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;line-height:inherit}
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit;margin:0}
+p,figure,blockquote,dl,dd{margin:0}
+ul,ol{list-style:none;margin:0;padding:0}
+b,strong{font-weight:bolder}
+button,input,select,textarea{font-family:inherit;font-size:100%;line-height:inherit;color:inherit;margin:0;padding:0;background-color:transparent}
+button{cursor:pointer;background-image:none;-webkit-appearance:button;appearance:button}
+input::placeholder{opacity:1;color:#9ca3af}
+img,svg{display:block;max-width:100%}
+[hidden]{display:none}
+.block{display:block}
+.flex{display:flex}
+.inline-flex{display:inline-flex}
+.grid{display:grid}
+.hidden{display:none}
+.-bottom-40{bottom:-10rem}
+.-left-40{left:-10rem}
+.-right-40{right:-10rem}
+.-top-40{top:-10rem}
+.absolute{position:absolute}
+.backdrop-blur-md{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.backdrop-blur-sm{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}
+.bg-gradient-to-tr{background-image:linear-gradient(to top right,var(--tw-gradient-stops))}
+.blur-3xl{filter:blur(64px)}
+.border{border-width:1px}
+.border-2{border-width:2px}
+.border-b{border-bottom-width:1px}
+.border-t{border-top-width:1px}
+.border-x{border-left-width:1px;border-right-width:1px}
+.cursor-pointer{cursor:pointer}
+.duration-300{transition-duration:.3s}
+.fixed{position:fixed}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.font-black{font-weight:900}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.font-medium{font-weight:500}
+.font-normal{font-weight:400}
+.font-semibold{font-weight:600}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1rem}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.h-10{height:2.5rem}
+.h-20{height:5rem}
+.h-3{height:0.75rem}
+.h-4{height:1rem}
+.h-9{height:2.25rem}
+.h-96{height:24rem}
+.h-full{height:100%}
+.inset-0{top:0;right:0;bottom:0;left:0}
+.italic{font-style:italic}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-relaxed{line-height:1.625}
+.leading-tight{line-height:1.25}
+.max-h-48{max-height:12rem}
+.max-h-\[85vh\]{max-height:85vh}
+.max-w-3xl{max-width:48rem}
+.max-w-4xl{max-width:56rem}
+.max-w-md{max-width:28rem}
+.max-w-xl{max-width:36rem}
+.min-h-\[1\.25rem\]{min-height:1.25rem}
+.min-h-screen{min-height:100vh}
+.mx-auto{margin-left:auto;margin-right:auto}
+.opacity-90{opacity:0.9}
+.overflow-hidden{overflow:hidden}
+.overflow-y-auto{overflow-y:auto}
+.p-0\.5{padding:0.125rem}
+.p-2{padding:0.5rem}
+.p-3{padding:0.75rem}
+.p-4{padding:1rem}
+.p-5{padding:1.25rem}
+.p-6{padding:1.5rem}
+.p-8{padding:2rem}
+.pointer-events-none{pointer-events:none}
+.relative{position:relative}
+.right-3{right:0.75rem}
+.rounded{border-radius:.25rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-3xl{border-radius:1.5rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:.5rem}
+.rounded-xl{border-radius:.75rem}
+.space-y-1>:not([hidden])~:not([hidden]){margin-top:0.25rem}
+.space-y-2>:not([hidden])~:not([hidden]){margin-top:0.5rem}
+.space-y-3>:not([hidden])~:not([hidden]){margin-top:0.75rem}
+.space-y-4>:not([hidden])~:not([hidden]){margin-top:1rem}
+.space-y-6>:not([hidden])~:not([hidden]){margin-top:1.5rem}
+.sticky{position:sticky}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-4xl{font-size:2.25rem;line-height:2.5rem}
+.text-\[10px\]{font-size:10px}
+.text-\[11px\]{font-size:11px}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-center{text-align:center}
+.text-left{text-align:left}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-sm{font-size:0.875rem;line-height:1.25rem}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:0.75rem;line-height:1rem}
+.top-0{top:0px}
+.top-1\/2{top:50%}
+.tracking-tight{letter-spacing:-.025em}
+.tracking-wider{letter-spacing:.05em}
+.tracking-widest{letter-spacing:.1em}
+.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter,backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}
+.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}
+.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}
+.uppercase{text-transform:uppercase}
+.w-10{width:2.5rem}
+.w-20{width:5rem}
+.w-9{width:2.25rem}
+.w-96{width:24rem}
+.w-full{width:100%}
+.w-px{width:1px}
+.z-0{z-index:0}
+.z-10{z-index:10}
+.z-20{z-index:20}
+.z-50{z-index:50}
+.z-\[100\]{z-index:100}
+.bg-amber-400\/10{background-color:rgba(251,191,36,0.1)}
+.bg-amber-500{background-color:#f59e0b}
+.bg-amber-500\/10{background-color:rgba(245,158,11,0.1)}
+.bg-emerald-500\/10{background-color:rgba(16,185,129,0.1)}
+.bg-emerald-500\/20{background-color:rgba(16,185,129,0.2)}
+.bg-emerald-600\/20{background-color:rgba(5,150,105,0.2)}
+.bg-indigo-500\/20{background-color:rgba(99,102,241,0.2)}
+.bg-indigo-600{background-color:#4f46e5}
+.bg-indigo-600\/20{background-color:rgba(79,70,229,0.2)}
+.bg-indigo-950\/40{background-color:rgba(30,27,75,0.4)}
+.bg-rose-500\/10{background-color:rgba(244,63,94,0.1)}
+.bg-slate-700{background-color:#334155}
+.bg-slate-700\/50{background-color:rgba(51,65,85,0.5)}
+.bg-slate-800{background-color:#1e293b}
+.bg-slate-800\/50{background-color:rgba(30,41,59,0.5)}
+.bg-slate-800\/60{background-color:rgba(30,41,59,0.6)}
+.bg-slate-800\/70{background-color:rgba(30,41,59,0.7)}
+.bg-slate-800\/80{background-color:rgba(30,41,59,0.8)}
+.bg-slate-800\/90{background-color:rgba(30,41,59,0.9)}
+.bg-slate-900{background-color:#0f172a}
+.bg-slate-900\/50{background-color:rgba(15,23,42,0.5)}
+.bg-slate-900\/60{background-color:rgba(15,23,42,0.6)}
+.bg-slate-900\/80{background-color:rgba(15,23,42,0.8)}
+.bg-slate-900\/90{background-color:rgba(15,23,42,0.9)}
+.bg-slate-950\/80{background-color:rgba(2,6,23,0.8)}
+.border-amber-400\/30{border-color:rgba(251,191,36,0.3)}
+.border-amber-500{border-color:#f59e0b}
+.border-emerald-500{border-color:#10b981}
+.border-emerald-500\/30{border-color:rgba(16,185,129,0.3)}
+.border-indigo-500\/30{border-color:rgba(99,102,241,0.3)}
+.border-rose-500\/30{border-color:rgba(244,63,94,0.3)}
+.border-slate-700{border-color:#334155}
+.border-slate-700\/50{border-color:rgba(51,65,85,0.5)}
+.border-slate-700\/60{border-color:rgba(51,65,85,0.6)}
+.border-slate-800{border-color:#1e293b}
+.border-slate-800\/80{border-color:rgba(30,41,59,0.8)}
+.mb-1{margin-bottom:0.25rem}
+.mb-3{margin-bottom:0.75rem}
+.ml-1{margin-left:0.25rem}
+.ml-2{margin-left:0.5rem}
+.mr-1{margin-right:0.25rem}
+.mr-1\.5{margin-right:0.375rem}
+.mr-2{margin-right:0.5rem}
+.mt-1{margin-top:0.25rem}
+.pb-3{padding-bottom:0.75rem}
+.placeholder-slate-500::placeholder{color:#64748b}
+.pr-1{padding-right:0.25rem}
+.pt-2{padding-top:0.5rem}
+.pt-5{padding-top:1.25rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}
+.py-4{padding-top:1rem;padding-bottom:1rem}
+.py-8{padding-top:2rem;padding-bottom:2rem}
+.text-amber-400{color:#fbbf24}
+.text-emerald-300{color:#6ee7b7}
+.text-emerald-400{color:#34d399}
+.text-indigo-400{color:#818cf8}
+.text-rose-300{color:#fda4af}
+.text-rose-400{color:#fb7185}
+.text-slate-100{color:#f1f5f9}
+.text-slate-200{color:#e2e8f0}
+.text-slate-300{color:#cbd5e1}
+.text-slate-400{color:#94a3b8}
+.text-slate-500{color:#64748b}
+.text-slate-900{color:#0f172a}
+.text-white{color:#ffffff}
+.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}
+.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}
+.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}
+.shadow-indigo-500\/20{--tw-shadow-color:rgba(99,102,241,0.2);--tw-shadow:var(--tw-shadow-colored)}
+.shadow-indigo-500\/25{--tw-shadow-color:rgba(99,102,241,0.25);--tw-shadow:var(--tw-shadow-colored)}
+.shadow-indigo-900\/30{--tw-shadow-color:rgba(49,46,129,0.3);--tw-shadow:var(--tw-shadow-colored)}
+.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x,0),var(--tw-translate-y,0)) scale(var(--tw-scale-x,1),var(--tw-scale-y,1))}
+.from-amber-500{--tw-gradient-from:#f59e0b;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to,rgba(255,255,255,0))}
+.from-indigo-500{--tw-gradient-from:#6366f1;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to,rgba(255,255,255,0))}
+.via-purple-500{--tw-gradient-stops:var(--tw-gradient-from),#a855f7,var(--tw-gradient-to,rgba(255,255,255,0))}
+.to-emerald-400{--tw-gradient-to:#34d399}
+.to-emerald-500{--tw-gradient-to:#10b981}
+.hover\:opacity-95:hover{opacity:0.95}
+.hover\:bg-amber-400:hover{background-color:#fbbf24}
+.hover\:bg-amber-400\/20:hover{background-color:rgba(251,191,36,0.2)}
+.hover\:bg-indigo-500:hover{background-color:#6366f1}
+.hover\:bg-indigo-500\/30:hover{background-color:rgba(99,102,241,0.3)}
+.hover\:bg-slate-600:hover{background-color:#475569}
+.hover\:bg-slate-700:hover{background-color:#334155}
+.hover\:border-slate-600:hover{border-color:#475569}
+.hover\:text-indigo-400:hover{color:#818cf8}
+.hover\:text-slate-300:hover{color:#cbd5e1}
+.hover\:text-white:hover{color:#ffffff}
+.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x,0),var(--tw-translate-y,0)) scale(var(--tw-scale-x,1),var(--tw-scale-y,1))}
+.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}
+.focus\:border-indigo-500:focus{border-color:#6366f1}
+.focus\:ring-4:focus{--tw-ring-shadow:0 0 0 4px var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}
+.focus\:ring-indigo-500\/20:focus{--tw-ring-color:rgba(99,102,241,0.2)}
+.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x,0),var(--tw-translate-y,0)) scale(var(--tw-scale-x,1),var(--tw-scale-y,1))}
+.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x,0),var(--tw-translate-y,0)) scale(var(--tw-scale-x,1),var(--tw-scale-y,1))}
+.selection\:bg-indigo-500 *::selection,.selection\:bg-indigo-500::selection{background-color:#6366f1}
+.selection\:text-white *::selection,.selection\:text-white::selection{color:#ffffff}
+@media (min-width:640px){
+.sm\:inline{display:inline}
+.sm\:flex{display:flex}
+.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sm\:p-8{padding:2rem}
+.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}
+}
+
+/* iOS / mobile adaptation */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,a,label{touch-action:manipulation}
+button,input{-webkit-appearance:none;appearance:none}
+input[type=text],input:not([type]){font-size:16px;border-radius:.75rem}
+.min-h-screen{min-height:100vh;min-height:100dvh}
+#dict-modal .custom-scrollbar{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#dict-modal>div{max-height:85vh;max-height:85dvh}
+  </style>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-1px, 0, 0); }
+      20%, 80% { transform: translate3d(2px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+      40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+    .pop-in { animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); border-radius: 8px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.4); border-radius: 8px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.8); }
+  </style>
+  <style>
+    .chip{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border-radius:.75rem;border:2px solid #334155;background:rgba(30,41,59,.5);color:#94a3b8;font-weight:700;font-size:.8rem;transition:all .15s;max-width:100%}
+    .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .chip small{font-weight:700;font-size:.7rem;padding:.05rem .4rem;border-radius:9999px;background:rgba(148,163,184,.15)}
+    .chip.on{border-color:#6366f1;background:rgba(99,102,241,.18);color:#fff}
+    .chip.on small{background:rgba(99,102,241,.35)}
+    .chip.ghost{border-style:dashed}
+    .field{width:100%;padding:.65rem .85rem;background:#0f172a;border:1px solid #334155;border-radius:.75rem;color:#fff;font-size:16px;min-width:0}
+    .field:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.2)}
+    textarea.field{resize:vertical;min-height:7rem;font-size:14px;line-height:1.5}
+    .btn{padding:.6rem .95rem;border-radius:.75rem;font-weight:700;font-size:.8rem;transition:all .15s;white-space:nowrap}
+    .btn-primary{background:#4f46e5;color:#fff}.btn-primary:hover{background:#6366f1}
+    .btn-ghost{background:#334155;color:#e2e8f0}.btn-ghost:hover{background:#475569}
+    .icon-btn{width:2.25rem;height:2.25rem;flex:none;border-radius:.65rem;background:#1e293b;color:#94a3b8;display:inline-flex;align-items:center;justify-content:center;border:1px solid #334155;transition:all .15s}
+    .icon-btn:hover{color:#fff;background:#334155}
+    .icon-btn.danger:hover{color:#fda4af;border-color:rgba(244,63,94,.4);background:rgba(244,63,94,.1)}
+    .card{display:flex;align-items:center;gap:.6rem;padding:.75rem;background:rgba(15,23,42,.6);border:1px solid rgba(51,65,85,.6);border-radius:.85rem}
+    .panel{padding:.85rem;background:rgba(15,23,42,.5);border:1px solid rgba(51,65,85,.6);border-radius:1rem;display:flex;flex-direction:column;gap:.6rem}
+    .lbl{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8}
+    .linkbtn{font-size:.8rem;font-weight:700;color:#818cf8;text-align:left}
+    .linkbtn:hover{color:#a5b4fc}
+    .msg{min-height:1.25rem;font-size:.78rem;font-weight:600}
+    .msg.ok{color:#6ee7b7}.msg.err{color:#fda4af}
+    #course-modal>div{max-height:85vh;max-height:85dvh}
+    #course-modal .custom-scrollbar{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+    .count-custom{width:100%;text-align:center;font-weight:700}
+    /* ===== Polished theme ===== */
+    body{background-image:radial-gradient(60rem 30rem at 8% -10%,rgba(99,102,241,.25),transparent 60%),radial-gradient(50rem 28rem at 100% 0%,rgba(16,185,129,.16),transparent 55%),radial-gradient(40rem 24rem at 50% 110%,rgba(168,85,247,.14),transparent 60%);background-attachment:fixed}
+    button{transition:transform .15s,background-color .15s,box-shadow .15s,filter .15s}
+    button:not(:disabled):hover{transform:translateY(-1px)}
+    button:not(:disabled):active{transform:scale(.97)}
+    .chip{transition:transform .15s,border-color .15s,background .15s}
+    .chip:hover{transform:translateY(-2px);border-color:#818cf8;color:#fff}
+    .chip.on{box-shadow:0 0 0 3px rgba(99,102,241,.15),0 8px 20px -10px rgba(99,102,241,.7)}
+    .card,.panel{transition:border-color .15s,transform .15s}.card:hover{border-color:rgba(129,140,248,.5)}
+    #word-card{background:linear-gradient(160deg,rgba(51,65,85,.55),rgba(30,41,59,.8));box-shadow:0 20px 50px -22px rgba(99,102,241,.55)}
+    #word-card.ok{border-color:rgba(52,211,153,.75);box-shadow:0 0 0 4px rgba(52,211,153,.14),0 20px 50px -20px rgba(16,185,129,.6)}
+    #word-card.bad{border-color:rgba(251,113,133,.75);box-shadow:0 0 0 4px rgba(251,113,133,.14),0 20px 50px -20px rgba(244,63,94,.55)}
+    #target-word{text-shadow:0 0 28px rgba(129,140,248,.55)}
+    #submit-btn{background:linear-gradient(90deg,#6366f1,#8b5cf6);box-shadow:0 12px 26px -12px rgba(99,102,241,.9)}
+    #submit-btn:hover{filter:brightness(1.12)}
+    #answer-input:focus{border-color:#818cf8;box-shadow:0 0 0 4px rgba(99,102,241,.2)}
+    #progress-bar{background-size:200% 100%;animation:shimmer 2.2s linear infinite;box-shadow:0 0 14px rgba(52,211,153,.55)}
+    @keyframes shimmer{to{background-position:-200% 0}}
+    #feedback-title{font-size:1rem}
+    .streak-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .6rem;border-radius:9999px;border:1px solid #334155;background:rgba(30,41,59,.7);color:#94a3b8;font-weight:800;transition:all .25s}
+    .streak-badge.hot,#streak-pill.hot{border-color:rgba(251,146,60,.65);background:rgba(251,146,60,.14);color:#fdba74;box-shadow:0 0 18px rgba(251,146,60,.35)}
+    #streak-fire{display:inline-block;filter:grayscale(1) opacity(.45);transition:filter .25s}
+    #streak-pill{padding:.1rem .5rem;border-radius:9999px;border:1px solid transparent;transition:all .25s}
+    #streak-pill.hot #streak-fire,.streak-badge.hot .fire{filter:none;animation:flame .9s ease-in-out infinite alternate}
+    @keyframes flame{from{transform:scale(1) rotate(-5deg)}to{transform:scale(1.28) rotate(5deg)}}
+    .bump{animation:bump .4s ease}
+    @keyframes bump{40%{transform:scale(1.55)}}
+    .toast{position:fixed;left:50%;bottom:2rem;z-index:120;transform:translateX(-50%);padding:.7rem 1.2rem;border-radius:9999px;background:linear-gradient(90deg,#f97316,#f43f5e);color:#fff;font-weight:800;box-shadow:0 14px 30px -10px rgba(244,63,94,.7);animation:toastIn .3s cubic-bezier(.175,.885,.32,1.275),toastOut .3s ease 1.5s forwards;pointer-events:none}
+    @keyframes toastIn{from{opacity:0;transform:translate(-50%,20px) scale(.8)}}
+    @keyframes toastOut{to{opacity:0;transform:translate(-50%,-10px)}}
+    .confetti{position:fixed;top:-2rem;z-index:110;pointer-events:none;animation:fall linear forwards}
+    @keyframes fall{to{transform:translateY(112vh) rotate(540deg);opacity:.85}}
+    .trophy{display:inline-block;font-size:3.5rem;animation:trophy 1.1s ease-in-out infinite alternate}
+    @keyframes trophy{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-8px) rotate(6deg) scale(1.08)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    .toast{white-space:nowrap}
+    @media (max-width:639px){#header-stats{display:none!important}header h1{font-size:.95rem;line-height:1.2}header .max-w-4xl{padding-top:.75rem;padding-bottom:.75rem}}
+    #cm-body{min-height:0;scroll-padding-block:.75rem}
+    .course-card{flex-wrap:wrap}
+    .course-card>div:first-child{flex:1 1 7rem}
+    .course-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+    #tour-open{font-weight:800;font-size:1rem}
+    .tour-panel{position:fixed;z-index:91;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(30rem,calc(100% - 2rem));max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overflow:auto;padding:1rem;background:#1e293b;border:1px solid #818cf8;border-radius:1rem;box-shadow:0 .75rem 2.5rem #020617b3}
+    .tour-panel.above{bottom:auto;top:max(1rem,env(safe-area-inset-top))}
+    .tour-panel h2{margin:.25rem 0;font-size:1.15rem;font-weight:800;color:#fff}
+    .tour-panel h2:focus{outline:none}
+    .tour-panel p{font-size:.875rem;color:#e2e8f0}
+    .tour-panel footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.85rem}
+    .tour-panel footer div{display:flex;flex-wrap:wrap;gap:.4rem}
+    .tour-spotlight{position:fixed;pointer-events:none;z-index:90;border:2px solid #a5b4fc;border-radius:.8rem;box-shadow:0 0 0 150vmax #02061799}
+    .tour-spotlight.hidden,.tour-panel.hidden,.tour-panel button[hidden]{display:none!important}
+    .tour-active .pop-in{animation:none}
+    .noscript-note{margin:1rem auto;padding:1rem;max-width:32rem;color:#fbbf24;text-align:center}
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+  
+
+  <div id="trainer-app" class="relative z-10 flex-1 flex flex-col">
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-20">
+      <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-emerald-400 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-indigo-500/20">
+            EN
+          </div>
+          <div>
+            <h1 class="font-extrabold text-lg text-white leading-tight">English Vocabulary Trainer</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openDictionaryModal()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition-all flex items-center gap-2">
+            <span>Список слов</span>
+          </button>
+          <button type="button" id="tour-open" class="icon-btn" onclick="startTour()" aria-label="Экскурсия по сайту" aria-haspopup="dialog" title="Экскурсия по сайту">?</button>
+
+          <div id="header-stats" class="hidden sm:flex items-center gap-3 bg-slate-800/80 px-3 py-2 rounded-xl border border-slate-700/50 text-xs">
+            <div id="streak-pill" class="flex items-center gap-1.5 text-slate-300 font-bold">
+              <span id="streak-fire">🔥</span><span>Серия</span>
+              <span id="stat-streak">0</span>
+            </div>
+            <div class="w-px h-4 bg-slate-700"></div>
+            <div class="flex items-center gap-1.5 text-slate-300 font-bold">
+              <span>Верно</span>
+              <span id="stat-score">0 / 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-3xl mx-auto px-4 py-8 flex-1 flex flex-col justify-center w-full">
+
+      <!-- ================= SETUP / CONFIG SCREEN ================= -->
+      <section id="screen-setup" class="space-y-6 pop-in">
+        <div class="text-center space-y-2">
+          <h2 class="text-3xl font-black text-white tracking-tight">Параметры теста</h2>
+          <p class="text-slate-400 text-sm">Выберите курсы, тип теста и количество слов.</p>
+        </div>
+
+        <div class="bg-slate-800/60 border border-slate-700/60 rounded-3xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-6">
+          
+          <div id="course-picker" class="border border-slate-700 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div>
+                  <span class="block font-bold text-white text-sm">Курсы</span>
+                  <span class="text-xs text-slate-400" id="cnt-total">Загрузка...</span>
+                </div>
+              </div>
+              <button onclick="openCourseModal()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl shadow-lg transition-all">
+                Управление
+              </button>
+            </div>
+            <div id="course-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Type Select -->
+          <div id="direction-picker">
+            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
+              Направление перевода
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button onclick="selectType('ru-en')" id="type-ru-en" class="btn-type border-2 border-indigo-500 bg-indigo-500/20 text-white rounded-2xl p-4 font-bold text-left transition-all">
+                <span class="block text-sm">Русский ➔ English</span>
+                <span class="text-[11px] font-normal text-slate-400 block mt-1">Принимаются синонимы</span>
+              </button>
+
+              <button onclick="selectType('en-ru')" id="type-en-ru" class="btn-type border-2 border-slate-700 bg-slate-800/50 text-slate-400 rounded-2xl p-4 font-bold text-left transition-all hover:border-slate-600">
+                <span class="block text-sm">English ➔ Русский</span>
+                <span class="text-[11px] font-normal text-slate-400 block mt-1">Обычный перевод</span>
+              </button>
+
+              <button onclick="selectType('all-mixed')" id="type-all-mixed" class="btn-type border-2 border-slate-700 bg-slate-800/50 text-slate-400 rounded-2xl p-4 font-bold text-left transition-all hover:border-slate-600">
+                <span class="block text-sm">Случайный выбор</span>
+                <span class="text-[11px] font-normal text-slate-400 block mt-1">Оба типа сразу</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Count -->
+          <div id="count-picker">
+            <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
+              Количество слов
+            </label>
+            <div class="grid grid-cols-3 gap-3" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+              <button onclick="selectCount(10)" data-count="10" class="btn-count flex-1 py-3 rounded-xl border-2 border-indigo-500 bg-indigo-500/20 text-white font-bold text-sm">10</button>
+              <button onclick="selectCount(20)" data-count="20" class="btn-count flex-1 py-3 rounded-xl border-2 border-slate-700 bg-slate-800/50 text-slate-400 font-bold text-sm hover:border-slate-600">20</button>
+              <button onclick="selectCount(30)" data-count="30" class="btn-count flex-1 py-3 rounded-xl border-2 border-slate-700 bg-slate-800/50 text-slate-400 font-bold text-sm hover:border-slate-600">30</button>
+              <button onclick="selectCount('all')" data-count="all" class="btn-count flex-1 py-3 rounded-xl border-2 border-slate-700 bg-slate-800/50 text-slate-400 font-bold text-sm hover:border-slate-600">Все</button>
+            </div>
+            <input type="number" inputmode="numeric" min="1" id="count-custom" oninput="customCount()" placeholder="или своё число слов" class="field count-custom mt-3">
+          </div>
+
+          <!-- Start Button -->
+          <button id="start-test" onclick="startTest()" class="w-full py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-base rounded-xl transition-all">
+            Начать тренировку
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= QUIZ TEST SCREEN ================= -->
+      <section id="screen-quiz" class="hidden space-y-6 pop-in">
+        <!-- Progress Bar -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-xs font-bold text-slate-400">
+            <span id="progress-text">Вопрос 1 из 10</span>
+            <span id="quiz-streak" class="streak-badge" style="visibility:hidden"><span class="fire">🔥</span><b id="quiz-streak-n">0</b></span>
+          </div>
+          <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-700/50">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <!-- Word Card -->
+        <div id="word-card" class="bg-slate-800/70 border border-slate-700 rounded-3xl p-8 backdrop-blur-md shadow-2xl text-center space-y-6 transition-all">
+          
+          <div class="space-y-2">
+            <div id="question-direction" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-700/50 text-slate-300 text-xs font-semibold">
+              <span class="text-indigo-400" aria-hidden="true">🌐</span>
+              <span>Переведите слово:</span>
+            </div>
+            
+            <div class="flex justify-center items-center gap-3">
+              <h3 id="target-word" class="text-3xl sm:text-4xl font-black text-white tracking-tight py-2">Слово</h3>
+              <button id="audio-btn" onclick="speakCurrentWord()" class="hidden w-10 h-10 rounded-full bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-400 border border-indigo-500/30 flex items-center justify-center transition-all" title="Послушать">
+                <span  aria-hidden="true">🔊</span>
+              </button>
+            </div>
+            <p id="word-context" class="text-xs text-slate-400 italic min-h-[1.25rem]"></p>
+          </div>
+
+          <!-- Answer Input Form -->
+          <form onsubmit="handleAnswerSubmit(event)" class="space-y-4 max-w-md mx-auto">
+            <div class="relative">
+              <input type="text" id="answer-input" placeholder="Введите перевод..." autocomplete="off" spellcheck="false"
+                class="w-full px-5 py-4 rounded-2xl bg-slate-900/90 border-2 border-slate-700 text-white placeholder-slate-500 text-center text-lg font-bold focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/20 transition-all">
+              
+              <button type="button" onclick="giveHint()" id="hint-btn" class="absolute right-3 top-1/2 -translate-y-1/2 px-3 py-1.5 text-xs font-bold text-amber-400 bg-amber-400/10 hover:bg-amber-400/20 rounded-xl border border-amber-400/30 transition-all">
+                <span  aria-hidden="true">💡</span>
+              </button>
+            </div>
+
+            <button type="button" id="submit-btn" onclick="handleAnswerSubmit(event)" class="w-full py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-base rounded-2xl shadow-lg transition-all active:scale-[0.98]">
+              Проверить
+            </button>
+          </form>
+
+          <!-- Feedback Box -->
+          <div id="feedback-box" class="hidden p-4 rounded-2xl text-left border text-sm font-medium space-y-1 pop-in">
+            <div id="feedback-title" class="font-bold flex items-center gap-2"></div>
+            <div id="feedback-detail" class="text-xs opacity-90"></div>
+          </div>
+
+        </div>
+
+        <div class="flex justify-between items-center text-xs text-slate-500">
+          <button onclick="confirmExit()" class="hover:text-slate-300 transition-colors flex items-center gap-1.5">
+            Завершить
+          </button>
+          <span>Нажмите Enter для продолжения</span>
+        </div>
+      </section>
+
+      <!-- ================= RESULTS SCREEN ================= -->
+      <section id="screen-results" class="hidden space-y-6 pop-in text-center">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-8 backdrop-blur-md shadow-2xl space-y-6">
+          <h2 id="res-title" class="text-3xl font-black text-white">Тест завершен!</h2>
+          
+          <div id="results-summary" class="grid grid-cols-3 gap-4 bg-slate-900/60 p-4 rounded-2xl border border-slate-700/50">
+            <div><div id="res-score" class="text-2xl font-black text-white">0 / 0</div><div class="text-[10px] uppercase text-slate-500">Верно</div></div>
+            <div class="border-x border-slate-800"><div id="res-accuracy" class="text-2xl font-black text-white">0%</div><div class="text-[10px] uppercase text-slate-500">Точность</div></div>
+            <div><div id="res-streak" class="text-2xl font-black text-white">0</div><div class="text-[10px] uppercase text-slate-500">Серия</div></div>
+          </div>
+
+          <div id="mistakes-container" class="hidden text-left space-y-3">
+            <h4 class="text-xs font-bold uppercase text-rose-400">Нужно повторить:</h4>
+            <div id="mistakes-list" class="max-h-48 overflow-y-auto space-y-2 pr-1 custom-scrollbar"></div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button id="retry-btn" onclick="retryMistakes()" class="hidden w-full py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold rounded-xl transition-all">Повторить ошибки</button>
+            <button onclick="restartTest()" class="flex-1 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl transition-all">Заново</button>
+            <button onclick="showSetup()" class="flex-1 py-3.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold rounded-xl transition-all">В меню</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= DICTIONARY MODAL ================= -->
+  <div id="dict-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden pop-in">
+    <div class="bg-slate-800 border border-slate-700 rounded-3xl w-full max-w-xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-700 flex justify-between items-center bg-slate-900/50">
+        <div><h3 class="font-black text-lg text-white">Список всех слов</h3><p class="text-xs text-slate-400" id="modal-subtitle">Всего: 0</p></div>
+        <button onclick="closeDictionaryModal()" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-all"><span  aria-hidden="true">✕</span></button>
+      </div>
+      <div class="p-4 bg-slate-800/90 border-b border-slate-700/60">
+        <input type="text" id="dict-search" oninput="filterDictionaryModal()" placeholder="Поиск слова..." class="w-full px-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-indigo-500">
+      </div>
+      <div id="dict-list" class="p-4 overflow-y-auto flex-1 custom-scrollbar space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- ================= COURSES MODAL ================= -->
+  <div id="course-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm hidden pop-in">
+    <div class="bg-slate-800 border border-slate-700 rounded-3xl w-full max-w-xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-700 flex justify-between items-center gap-3 bg-slate-900/50">
+        <div class="flex items-center gap-3" style="min-width:0">
+          <button id="cm-back" onclick="cmBack()" class="icon-btn hidden" title="Назад"><span aria-hidden="true">←</span></button>
+          <div style="min-width:0"><h3 id="cm-title" class="font-black text-lg text-white" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Курсы</h3><p class="text-xs text-slate-400" id="cm-sub"></p></div>
+        </div>
+        <button onclick="closeCourseModal()" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-all"><span aria-hidden="true">✕</span></button>
+      </div>
+      <div id="cm-body" class="p-4 overflow-y-auto flex-1 custom-scrollbar space-y-3"></div>
+      <input type="file" id="file-input" accept=".docx,.txt,.json,text/plain,application/json,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden onchange="onFilePicked(this)">
+    </div>
+  </div>
+
+  <div id="tour-spotlight" class="tour-spotlight hidden" aria-hidden="true"></div>
+  <section id="tour-panel" class="tour-panel hidden" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-text">
+    <div id="tour-counter" class="lbl"></div>
+    <h2 id="tour-title" tabindex="-1"></h2>
+    <p id="tour-text"></p>
+    <footer>
+      <button type="button" id="tour-skip" class="linkbtn" onclick="finishTour()">Пропустить</button>
+      <div>
+        <button type="button" id="tour-prev" class="btn btn-ghost" onclick="showTourStep(tourIndex - 1)">Назад</button>
+        <button type="button" id="tour-next" class="btn btn-primary" onclick="nextTourStep()">Далее</button>
+      </div>
+    </footer>
+  </section>
+  <noscript><p class="noscript-note">Для работы тренажёра включите JavaScript и откройте страницу в браузере.</p></noscript>
+
+  <script>
+    const fullDictionary = [
+      { en: "achieve", ru: ["достигать", "добиваться"] },
+      { en: "alternative", ru: ["альтернатива", "выбор"] },
+      { en: "ancient", ru: ["древний", "старинный"] },
+      { en: "architecture", ru: ["архитектура"] },
+      { en: "arrangement", ru: ["договоренность", "порядок"] },
+      { en: "competition", ru: ["соревнование", "конкурс"] },
+      { en: "complain", ru: ["жаловаться"] },
+      { en: "disaster", ru: ["катастрофа", "бедствие"] },
+      { en: "enormous", ru: ["огромный", "громадный"] },
+      { en: "environment", ru: ["окружающая среда", "экология"] },
+      { en: "evidence", ru: ["доказательство", "улика"] },
+      { en: "explanation", ru: ["объяснение"] },
+      { en: "identify", ru: ["определять", "опознавать"] },
+      { en: "immediately", ru: ["немедленно", "сразу"] },
+      { en: "invention", ru: ["изобретение"] },
+      { en: "involve", ru: ["вовлекать", "включать"] },
+      { en: "mention", ru: ["упоминать"] },
+      { en: "opportunity", ru: ["возможность", "шанс"] },
+      { en: "particular", ru: ["конкретный", "особенный"] },
+      { en: "pollution", ru: ["загрязнение"] },
+      { en: "possession", ru: ["владение", "имущество"] },
+      { en: "predict", ru: ["предсказывать", "прогнозировать"] },
+      { en: "recognize", ru: ["узнавать", "признавать"] },
+      { en: "refuse", ru: ["отказываться"] },
+      { en: "relationship", ru: ["взаимоотношение", "отношение"] },
+      { en: "strategy", ru: ["стратегия"] },
+      { en: "survey", ru: ["опрос", "исследование"] },
+      { en: "variety", ru: ["разнообразие", "выбор"] },
+      { en: "vehicle", ru: ["транспортное средство", "автомобиль"] },
+      { en: "weapon", ru: ["оружие"] },
+      { en: "waiter", ru: ["официант"] },
+      { en: "upset", ru: ["расстроенный", "огорчать"] },
+      { en: "throughout", ru: ["на протяжении", "по всему"] },
+      { en: "suspect", ru: ["подозреваемый", "подозревать"] },
+      { en: "surely", ru: ["конечно", "несомненно"] },
+      { en: "surface", ru: ["поверхность"] },
+      { en: "suit", ru: ["костюм", "подходить"] },
+      { en: "suggestion", ru: ["предложение", "совет"] },
+      { en: "suddenly", ru: ["вдруг", "внезапно"] },
+      { en: "succeed", ru: ["преуспевать"] },
+      { en: "struggle", ru: ["борьба", "бороться"] },
+      { en: "strict", ru: ["строгий"] },
+      { en: "spelling", ru: ["правописание", "орфография"] },
+      { en: "silent", ru: ["тихий", "молчаливый"] },
+      { en: "sensible", ru: ["разумный", "здравый"] },
+      { en: "scissors", ru: ["ножницы"] },
+      { en: "reduce", ru: ["уменьшать", "сокращать"] },
+      { en: "petrol", ru: ["бензин"] },
+      { en: "obviously", ru: ["очевидно", "явно"] },
+      { en: "obvious", ru: ["очевидный", "явный"] },
+      { en: "liquid", ru: ["жидкость", "жидкий"] },
+      { en: "lend", ru: ["одалживать"] },
+      { en: "justice", ru: ["справедливость", "правосудие"] },
+      { en: "iron", ru: ["железо", "утюг"] },
+      { en: "injury", ru: ["травма", "повреждение"] },
+      { en: "indicate", ru: ["указывать", "показывать"] },
+      { en: "importance", ru: ["важность", "значение"] },
+      { en: "glove", ru: ["перчатка"] },
+      { en: "force", ru: ["сила", "заставлять"] },
+      { en: "ensure", ru: ["гарантировать", "обеспечивать"] },
+      { en: "distinguish", ru: ["различать", "отличать"] },
+      { en: "distribute", ru: ["распределять", "раздавать"] },
+      { en: "deaf", ru: ["глухой"] },
+      { en: "debt", ru: ["долг", "задолженность"] },
+      { en: "declare", ru: ["заявлять", "объявлять"] },
+      { en: "delighted", ru: ["восхищенный", "довольный"] },
+      { en: "demand", ru: ["требовать", "требование"] },
+      { en: "determine", ru: ["определять", "устанавливать"] },
+      { en: "direction", ru: ["направление"] },
+      { en: "disease", ru: ["болезнь", "заболевание"] },
+      { en: "dismiss", ru: ["увольнять"] },
+      { en: "domestic", ru: ["домашний", "внутренний"] },
+      { en: "doubt", ru: ["сомнение", "сомневаться"] },
+      { en: "edge", ru: ["край", "кромка"] },
+      { en: "elsewhere", ru: ["в другом месте"] },
+      { en: "emphasize", ru: ["подчеркивать", "акцентировать"] },
+      { en: "envelope", ru: ["конверт"] },
+      { en: "existence", ru: ["существование"] },
+      { en: "expectation", ru: ["ожидание"] },
+      { en: "extensive", ru: ["обширный"] },
+      { en: "fault", ru: ["вина", "ошибка"] },
+      { en: "guilt", ru: ["вина"] },
+      { en: "fiction", ru: ["вымысел", "беллетристика"] },
+      { en: "frequently", ru: ["часто"] },
+      { en: "frightened", ru: ["испуганный"] },
+      { en: "gradually", ru: ["постепенно"] },
+      { en: "grocery", ru: ["бакалея", "гастроном"] },
+      { en: "guilty", ru: ["виновный"] },
+      { en: "headache", ru: ["головная боль"] },
+      { en: "income", ru: ["доход", "прибыль"] },
+      { en: "instead", ru: ["вместо", "взамен"] },
+      { en: "interrupt", ru: ["перебивать", "прерывать"] },
+      { en: "investigate", ru: ["расследовать"] },
+      { en: "meanwhile", ru: ["между тем", "тем временем"] },
+      { en: "measurement", ru: ["измерение"] },
+      { en: "nevertheless", ru: ["тем не менее", "однако"] },
+      { en: "otherwise", ru: ["иначе", "в противном случае"] },
+      { en: "perhaps", ru: ["возможно", "может быть"] },
+      { en: "maybe", ru: ["возможно", "может быть"] },
+      { en: "persuade", ru: ["убеждать", "уговаривать"] },
+      { en: "pretend", ru: ["притворяться"] },
+      { en: "promise", ru: ["обещать", "обещание"] },
+      { en: "property", ru: ["собственность", "имущество"] },
+      { en: "rather", ru: ["скорее", "довольно"] },
+      { en: "respond", ru: ["отвечать", "реагировать"] },
+      { en: "rubbish", ru: ["мусор"] },
+      { en: "suitable", ru: ["подходящий"] },
+      { en: "therefore", ru: ["поэтому", "следовательно"] },
+      { en: "wedding", ru: ["свадьба"] }
+    ];
+
+    let config = { type: 'ru-en', count: 10 };
+    let session = { questions: [], currentIndex: 0, score: 0, streak: 0, maxStreak: 0, mistakes: [], isAnswered: false };
+    const norm = s => s.toLowerCase().replace(/ё/g, 'е').replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ').trim();
+    const screens = { setup: document.getElementById('screen-setup'), quiz: document.getElementById('screen-quiz'), results: document.getElementById('screen-results') };
+
+    // ================= COURSES =================
+    const STORE_KEY = 'english_trainer_courses_v1';
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return a; if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return b; return c; };
+    const wordsLabel = n => `${n} ${plural(n, 'слово', 'слова', 'слов')}`;
+    const uid = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const splitRu = s => s.split(/[,;]/).map(x => x.trim()).filter(Boolean);
+
+    function loadStore() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE_KEY));
+        if (s && Array.isArray(s.courses)) {
+          s.selected = (s.selected || []).filter(id => s.courses.some(c => c.id === id));
+          if (!s.selected.length && s.courses.length) s.selected = [s.courses[0].id];
+          return s;
+        }
+      } catch (_) {}
+      return { courses: [{ id: 'base', name: 'Основной курс', words: fullDictionary.map(w => ({ en: w.en, ru: [...w.ru] })) }], selected: ['base'] };
+    }
+    function saveStore(next = store) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); return true; }
+      catch (_) { return false; }
+    }
+    let store = loadStore();
+
+    // Words of all selected courses merged into one pool (same English word -> translations are merged)
+    function getPool() {
+      const map = new Map();
+      store.courses.filter(c => store.selected.includes(c.id)).forEach(c => c.words.forEach(w => {
+        const k = w.en.toLowerCase();
+        if (!map.has(k)) map.set(k, { en: w.en, ru: [...w.ru] });
+        else { const m = map.get(k); w.ru.forEach(r => { if (!m.ru.some(x => norm(x) === norm(r))) m.ru.push(r); }); }
+      }));
+      return [...map.values()];
+    }
+
+    function renderSetupCourses() {
+      let html = store.courses.map(c => `<button type="button" class="chip ${store.selected.includes(c.id) ? 'on' : ''}" onclick="toggleCourse('${c.id}')"><span>${esc(c.name)}</span><small>${c.words.length}</small></button>`).join('');
+      if (store.courses.length > 1) html += `<button type="button" class="chip ghost" onclick="selectAllCourses()"><span>Все курсы</span></button>`;
+      document.getElementById('course-chips').innerHTML = html || '<span class="text-xs text-slate-400">Курсов пока нет — создайте курс через «Управление».</span>';
+      const n = store.selected.length;
+      document.getElementById('cnt-total').innerText = `Выбрано: ${n} ${plural(n, 'курс', 'курса', 'курсов')} · ${wordsLabel(getPool().length)}`;
+    }
+    function toggleCourse(id) {
+      const i = store.selected.indexOf(id);
+      if (i >= 0) { if (store.selected.length === 1) return; store.selected.splice(i, 1); } else store.selected.push(id);
+      saveStore(); renderSetupCourses();
+    }
+    function selectAllCourses() { store.selected = store.courses.map(c => c.id); saveStore(); renderSetupCourses(); }
+
+    // ---- Course manager modal ----
+    let cm = { mode: 'list', id: null, edit: null, bulk: false };
+    const curCourse = () => store.courses.find(c => c.id === cm.id);
+    function openCourseModal() { cm = { mode: 'list', id: null, edit: null, bulk: false }; document.getElementById('course-modal').classList.remove('hidden'); renderCourseModal(); }
+    function closeCourseModal() { document.getElementById('course-modal').classList.add('hidden'); renderSetupCourses(); }
+    function cmBack() { cm = { mode: 'list', id: null, edit: null, bulk: false }; renderCourseModal(); }
+    function flash(text, ok, id) { const el = document.getElementById(id || 'course-msg'); if (el) { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); } }
+
+    function renderCourseModal() {
+      const body = document.getElementById('cm-body'), back = document.getElementById('cm-back');
+      if (cm.mode === 'list') {
+        back.classList.add('hidden');
+        document.getElementById('cm-title').textContent = 'Курсы';
+        document.getElementById('cm-sub').textContent = `Всего курсов: ${store.courses.length}`;
+        body.innerHTML = `
+          ${filePanel()}
+          <div class="flex gap-2">
+            <input id="new-course-name" class="field" maxlength="40" placeholder="Название нового курса" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();createCourse()}">
+            <button class="btn btn-primary" onclick="createCourse()">Создать</button>
+          </div>
+          <div id="course-msg" class="msg" role="status"></div>
+          <div id="managed-courses" class="space-y-2">` + (store.courses.length ? '' : '<div class="text-center text-xs text-slate-500 py-3">Курсов нет. Создайте новый или загрузите из файла.</div>') + store.courses.map(c => cm.confirmDel === c.id ? `
+            <div class="card" style="border-color:rgba(244,63,94,.5);background:rgba(244,63,94,.08)">
+              <div class="flex-1 text-sm" style="min-width:0"><b class="text-white">Удалить «${esc(c.name)}»?</b><div class="text-xs text-slate-400">Вместе со всеми словами (${c.words.length})</div></div>
+              <button class="btn" style="background:#e11d48;color:#fff" onclick="confirmDelete('${c.id}')">Да</button>
+              <button class="btn btn-ghost" onclick="cancelDelete()">Нет</button>
+            </div>` : `
+            <div class="card course-card">
+              <div class="flex-1" style="min-width:0">
+                <div class="font-bold text-sm text-white" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c.name)}</div>
+                <div class="text-xs text-slate-400">${wordsLabel(c.words.length)}</div>
+              </div>
+              <div class="course-actions">
+                <button class="btn btn-ghost" onclick="openCourse('${c.id}')">Слова</button>
+                <button class="btn btn-ghost" aria-label="Поделиться курсом «${esc(c.name)}»" onclick="shareCourse('${c.id}')">Поделиться</button>
+                <button class="icon-btn danger" title="Удалить курс" aria-label="Удалить курс «${esc(c.name)}»" onclick="deleteCourse('${c.id}')"><span aria-hidden="true">🗑</span></button>
+              </div>
+            </div>`).join('') + `</div>` + syncPanel();
+      } else {
+        const c = curCourse(); if (!c) return cmBack();
+        back.classList.remove('hidden');
+        document.getElementById('cm-title').textContent = c.name;
+        const ew = cm.edit !== null ? c.words[cm.edit] : null;
+        body.innerHTML = `
+          <div class="flex gap-2">
+            <input id="course-rename" class="field" maxlength="40" value="${esc(c.name)}" autocomplete="off">
+            <button class="btn btn-ghost" onclick="renameCourse()">Переименовать</button>
+          </div>
+          <div id="course-editor" class="panel">
+            <div class="lbl">${ew ? 'Изменить слово' : 'Добавить слово'}</div>
+            <input id="w-en" class="field" placeholder="English" autocomplete="off" autocapitalize="off" spellcheck="false" value="${ew ? esc(ew.en) : ''}" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('w-ru').focus()}">
+            <input id="w-ru" class="field" placeholder="Перевод (несколько — через запятую)" autocomplete="off" value="${ew ? esc(ew.ru.join(', ')) : ''}" onkeydown="if(event.key==='Enter'){event.preventDefault();saveWord()}">
+            <div class="flex gap-2">
+              <button class="btn btn-primary flex-1" onclick="saveWord()">${ew ? 'Сохранить' : 'Добавить'}</button>
+              ${ew ? `<button class="btn btn-ghost" onclick="cancelEdit()">Отмена</button>` : ''}
+            </div>
+          </div>
+          <div class="course-actions">
+            <button class="btn btn-ghost" onclick="shareCourse('${c.id}')">Поделиться курсом</button>
+            <button class="btn btn-ghost" onclick="pickFile('${c.id}')">Загрузить слова из файла</button>
+          </div>
+          <button class="linkbtn" onclick="toggleBulk()">${cm.bulk ? '▾' : '▸'} Добавить списком</button>
+          ${cm.bulk ? `<div class="panel">
+            <div class="text-xs text-slate-400">По одному слову в строке: <b class="text-slate-200">word - перевод1, перевод2</b>. Разделитель: « - », «=», «:» или Tab.</div>
+            <textarea id="bulk-text" class="field" placeholder="apple - яблоко&#10;beautiful - красивый, прекрасный" spellcheck="false" autocapitalize="off"></textarea>
+            <button class="btn btn-primary" onclick="importBulk()">Импортировать</button>
+          </div>` : ''}
+          <div id="course-msg" class="msg" role="status"></div>
+          <input id="w-search" class="field" placeholder="Поиск в курсе..." oninput="renderWordList()" autocomplete="off">
+          <div id="w-list" class="space-y-2"></div>`;
+        renderWordList();
+      }
+    }
+
+    function renderWordList() {
+      const c = curCourse(); if (!c) return;
+      document.getElementById('cm-sub').textContent = wordsLabel(c.words.length);
+      const q = (document.getElementById('w-search') || { value: '' }).value.trim().toLowerCase();
+      const items = c.words.map((w, i) => ({ w, i })).filter(({ w }) => !q || w.en.toLowerCase().includes(q) || w.ru.some(r => r.toLowerCase().includes(q))).reverse();
+      document.getElementById('w-list').innerHTML = items.length ? items.map(({ w, i }) => `
+        <div class="card">
+          <div class="flex-1 text-sm" style="min-width:0;word-break:break-word"><b class="text-indigo-400">${i + 1}.</b> <b class="text-white">${esc(w.en)}</b> — ${esc(w.ru.join(', '))}</div>
+          <button class="icon-btn" title="Изменить" onclick="editWord(${i})"><span aria-hidden="true">✎</span></button>
+          <button class="icon-btn danger" title="Удалить" onclick="deleteWord(${i})"><span aria-hidden="true">✕</span></button>
+        </div>`).join('') : `<div class="text-center text-xs text-slate-500 py-4">${c.words.length ? 'Ничего не найдено' : 'В курсе пока нет слов — добавьте первое выше'}</div>`;
+    }
+
+    function createCourse() {
+      const name = document.getElementById('new-course-name').value.trim();
+      if (!name) return flash('Введите название курса', false);
+      if (store.courses.some(c => c.name.toLowerCase() === name.toLowerCase())) return flash('Курс с таким названием уже есть', false);
+      const c = { id: uid(), name, words: [] };
+      store.courses.push(c); store.selected.push(c.id); saveStore();
+      openCourse(c.id);
+    }
+    function openCourse(id) { cm = { mode: 'detail', id, edit: null, bulk: false }; renderCourseModal(); }
+    function renameCourse() {
+      const c = curCourse(), name = document.getElementById('course-rename').value.trim();
+      if (!name) return flash('Название не может быть пустым', false);
+      if (store.courses.some(x => x.id !== c.id && x.name.toLowerCase() === name.toLowerCase())) return flash('Курс с таким названием уже есть', false);
+      c.name = name; saveStore(); renderCourseModal(); flash('Название сохранено', true);
+    }
+    function deleteCourse(id) { cm.confirmDel = id; renderCourseModal(); }
+    function cancelDelete() { cm.confirmDel = null; renderCourseModal(); }
+    function confirmDelete(id) {
+      store.courses = store.courses.filter(x => x.id !== id);
+      store.selected = store.selected.filter(x => x !== id);
+      if (!store.selected.length && store.courses.length) store.selected = [store.courses[0].id];
+      cm.confirmDel = null; saveStore(); renderCourseModal(); renderSetupCourses();
+    }
+
+    function saveWord() {
+      const c = curCourse();
+      const en = document.getElementById('w-en').value.trim(), ru = splitRu(document.getElementById('w-ru').value);
+      if (!en || !ru.length) return flash('Заполните слово и хотя бы один перевод', false);
+      const i = c.words.findIndex((w, idx) => idx !== cm.edit && w.en.toLowerCase() === en.toLowerCase());
+      if (cm.edit !== null) {
+        if (i >= 0) return flash('Такое слово уже есть в курсе', false);
+        c.words[cm.edit] = { en, ru }; cm.edit = null;
+        saveStore(); renderCourseModal(); return flash('Изменения сохранены', true);
+      }
+      let msg;
+      if (i >= 0) { ru.forEach(r => { if (!c.words[i].ru.some(x => norm(x) === norm(r))) c.words[i].ru.push(r); }); msg = `«${c.words[i].en}» уже было — переводы объединены`; }
+      else { c.words.push({ en, ru }); msg = `Добавлено: ${en}`; }
+      saveStore(); renderCourseModal(); flash(msg, true);
+      document.getElementById('w-en').focus();
+    }
+    function editWord(i) { cm.edit = i; renderCourseModal(); document.getElementById('cm-body').scrollTop = 0; document.getElementById('w-ru').focus(); }
+    function cancelEdit() { cm.edit = null; renderCourseModal(); }
+    function deleteWord(i) {
+      const c = curCourse(); c.words.splice(i, 1);
+      if (cm.edit !== null) cm.edit = null;
+      saveStore(); renderCourseModal();
+    }
+    function toggleBulk() { cm.bulk = !cm.bulk; renderCourseModal(); }
+    function addLines(c, text) {
+      let added = 0, merged = 0, skipped = 0;
+      const cyr = x => /[а-яё]/i.test(x), lat = x => /[a-z]/i.test(x);
+      const headers = ['english', 'word', 'words', 'en', 'слово', 'слова', 'английский', 'англ', 'английское слово', 'русский', 'перевод', 'translation', 'транскрипция', 'ru'];
+      const put = (en, ru) => {
+        const i = c.words.findIndex(w => w.en.toLowerCase() === en.toLowerCase());
+        if (i >= 0) { ru.forEach(r => { if (!c.words[i].ru.some(x => norm(x) === norm(r))) c.words[i].ru.push(r); }); merged++; }
+        else { c.words.push({ en, ru }); added++; }
+      };
+      const isTr = x => /^[\[\/].*[\]\/]$/.test(x.trim());              // transcription like [ˈæp.əl] or /ˈæp.əl/
+      const clean = s => s.replace(/\s*\[[^\]]*\]\s*$/, '').trim();       // drop trailing [transcription]
+      let pending = null;                                                 // English line waiting for its translation on the next line
+      const flushPending = () => { if (pending) { skipped++; pending = null; } };
+      text.replace(/[\u200B-\u200F\u2060\uFEFF\u00AD]/g, '').replace(/\u00A0/g, ' ').split(/\r?\n/).forEach(raw => {
+        const line = raw.trim().replace(/^[•·▪●○■◦*\-–—]+\s+/, '').replace(/^\d+\s*[.)]\s*/, '').trim();
+        if (!line) return;
+        let left = null, right = null;
+        const m = line.match(/\s[-‐-―−]\s|\t|\s*[=:：]\s*/);
+        if (m) { left = line.slice(0, m.index); right = line.slice(m.index + m[0].length); }
+        else {
+          // no explicit separator: split where the alphabet changes (apple-яблоко, apple яблоко, apple (яблоко))
+          const first = line.search(/[A-Za-zА-Яа-яЁё]/);
+          let i = -1;
+          if (first >= 0) i = line.search(/[A-Za-z]/.test(line[first]) ? /[А-Яа-яЁё]/ : /[A-Za-z]/);
+          if (i > 0) { left = line.slice(0, i).replace(/[\s\-–—=:(\[\/]+$/, ''); right = line.slice(i).replace(/[)\]\/]+$/, ''); }
+        }
+        if (left === null) {
+          // single-alphabet line: maybe the word is on one line and its translation on the next
+          if (headers.includes(line.toLowerCase())) return;
+          if (lat(line) && !cyr(line)) { flushPending(); pending = line; }
+          else if (cyr(line) && !lat(line) && pending) { put(pending, splitRu(line)); pending = null; }
+          else skipped++;
+          return;
+        }
+        flushPending();
+        const l = clean(left), r = splitRu(right).filter(x => !isTr(x));
+        if (!l || !r.length) { skipped++; return; }
+        if (headers.includes(l.toLowerCase())) return;
+        const rt = r.join(' ');
+        if (!cyr(l) && !cyr(rt)) { skipped++; return; }                   // no Russian on either side -> not a translation pair
+        if (cyr(l) && !cyr(rt) && lat(rt)) r.forEach(e => put(e, splitRu(l))); // columns were swapped: Russian | English
+        else put(l, r);
+      });
+      flushPending();
+      return { added, merged, skipped };
+    }
+    function importBulk() {
+      const c = curCourse();
+      const r = addLines(c, document.getElementById('bulk-text').value);
+      saveStore(); cm.bulk = false; renderCourseModal();
+      flash(`Добавлено: ${r.added}` + (r.merged ? `, объединено: ${r.merged}` : '') + (r.skipped ? `, пропущено (не распознано): ${r.skipped}` : ''), r.added + r.merged > 0);
+    }
+
+    // ---- Import from Word (.docx), text (.txt) or a shared course ----
+    const decodeXml = t => t.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+
+    // Minimal DEFLATE decoder — used when the browser has no DecompressionStream (older Safari / Android WebView)
+    function inflateRaw(data) {
+      let pos = 0, bb = 0, bc = 0, out = new Uint8Array(Math.max(data.length * 4, 1024)), op = 0;
+      const need = n => { if (op + n > out.length) { const t = new Uint8Array(Math.max(out.length * 2, op + n)); t.set(out); out = t; } };
+      const bits = n => { while (bc < n) { if (pos >= data.length) throw new Error('файл повреждён'); bb |= data[pos++] << bc; bc += 8; } const v = bb & ((1 << n) - 1); bb >>>= n; bc -= n; return v; };
+      const build = lengths => {
+        const count = new Uint16Array(16), symbol = new Uint16Array(lengths.length), offs = new Uint16Array(16);
+        lengths.forEach(l => count[l]++); count[0] = 0;
+        for (let i = 1; i < 16; i++) offs[i] = offs[i - 1] + count[i - 1];
+        lengths.forEach((l, s) => { if (l) symbol[offs[l]++] = s; });
+        return { count, symbol };
+      };
+      const decode = h => {
+        let code = 0, first = 0, index = 0;
+        for (let len = 1; len < 16; len++) {
+          code |= bits(1); const cnt = h.count[len];
+          if (code - cnt < first) return h.symbol[index + (code - first)];
+          index += cnt; first = (first + cnt) << 1; code <<= 1;
+        }
+        throw new Error('файл повреждён');
+      };
+      const LB = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+      const LE = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+      const DB = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+      const DE = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+      let fixedL = null, fixedD = null, last;
+      do {
+        last = bits(1); const type = bits(2);
+        if (type === 0) {
+          bb = 0; bc = 0; const len = data[pos] | (data[pos + 1] << 8); pos += 4;
+          need(len); out.set(data.subarray(pos, pos + len), op); op += len; pos += len;
+        } else if (type === 1 || type === 2) {
+          let hl, hd;
+          if (type === 1) {
+            if (!fixedL) { const l = []; for (let i = 0; i < 288; i++) l.push(i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8); fixedL = build(l); fixedD = build(new Array(30).fill(5)); }
+            hl = fixedL; hd = fixedD;
+          } else {
+            const nlen = bits(5) + 257, ndist = bits(5) + 1, ncode = bits(4) + 4;
+            const ord = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15], cl = new Array(19).fill(0);
+            for (let i = 0; i < ncode; i++) cl[ord[i]] = bits(3);
+            const ch = build(cl), lens = [];
+            while (lens.length < nlen + ndist) {
+              const s = decode(ch);
+              if (s < 16) lens.push(s);
+              else { let rep, val = 0; if (s === 16) { val = lens[lens.length - 1]; rep = 3 + bits(2); } else if (s === 17) rep = 3 + bits(3); else rep = 11 + bits(7); while (rep--) lens.push(val); }
+            }
+            hl = build(lens.slice(0, nlen)); hd = build(lens.slice(nlen));
+          }
+          for (;;) {
+            const s = decode(hl);
+            if (s < 256) { need(1); out[op++] = s; }
+            else if (s === 256) break;
+            else {
+              const li = s - 257, len = LB[li] + bits(LE[li]), di = decode(hd), dist = DB[di] + bits(DE[di]);
+              need(len); for (let k = 0; k < len; k++) { out[op] = out[op - dist]; op++; }
+            }
+          }
+        } else throw new Error('файл повреждён');
+      } while (!last);
+      return out.subarray(0, op);
+    }
+
+    async function readZipEntry(buf, wanted) {
+      const v = new DataView(buf), u8 = new Uint8Array(buf);
+      if (u8.length > 4 && u8[0] === 0xD0 && u8[1] === 0xCF) throw new Error('это старый формат .doc — откройте файл в Word и сохраните как .docx');
+      let eocd = -1;
+      for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 70000); i--) if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      if (eocd < 0) throw new Error('это не .docx файл');
+      let pos = v.getUint32(eocd + 16, true);
+      const count = v.getUint16(eocd + 10, true), dec = new TextDecoder();
+      for (let n = 0; n < count; n++) {
+        if (v.getUint32(pos, true) !== 0x02014b50) break;
+        const method = v.getUint16(pos + 10, true), csize = v.getUint32(pos + 20, true);
+        const nl = v.getUint16(pos + 28, true), el = v.getUint16(pos + 30, true), cl = v.getUint16(pos + 32, true), off = v.getUint32(pos + 42, true);
+        const name = dec.decode(u8.subarray(pos + 46, pos + 46 + nl));
+        if (wanted instanceof RegExp ? wanted.test(name) : name === wanted) {
+          const start = off + 30 + v.getUint16(off + 26, true) + v.getUint16(off + 28, true);
+          const data = u8.subarray(start, start + csize);
+          if (method === 0) return dec.decode(data);
+          if (method !== 8) throw new Error('неподдерживаемое сжатие');
+          let out = null;
+          if (typeof DecompressionStream !== 'undefined') {
+            try { out = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); } catch (_) { out = null; }
+          }
+          if (!out) out = inflateRaw(data);
+          return dec.decode(out);
+        }
+        pos += 46 + nl + el + cl;
+      }
+      throw new Error('в файле нет текста документа');
+    }
+
+    // Turns Word XML into plain lines: table rows -> "cell1<TAB>cell2", paragraphs -> one line each
+    function docxXmlToText(xml) {
+      const lines = []; let tblDepth = 0, row = null, cell = null, par = null, inT = false, inTabs = 0;
+      const re = /<(\/?)w:([A-Za-z]+)\b([^>]*?)(\/?)>|([^<]+)/g; let m;
+      const endPar = () => { if (par === null) return; const t = par; par = null; if (cell) cell.push(t.replace(/\n/g, ' ')); else if (!tblDepth) t.split('\n').forEach(x => lines.push(x)); };
+      while ((m = re.exec(xml))) {
+        if (m[5] !== undefined) { if (inT && par !== null) par += decodeXml(m[5]); continue; }
+        const close = m[1] === '/', name = m[2], self = m[4] === '/';
+        if (name === 'p') { if (close) endPar(); else if (!self) par = ''; }
+        else if (name === 't') { inT = !close && !self; }
+        else if (name === 'tabs') { inTabs += close ? -1 : (self ? 0 : 1); }
+        else if (name === 'tab') { if (self && !inTabs && par !== null) par += '\t'; }
+        else if (name === 'br') { if (par !== null) par += '\n'; }
+        else if (name === 'noBreakHyphen') { if (par !== null) par += '-'; }
+        else if (name === 'tbl') { tblDepth += close ? -1 : 1; }
+        else if (name === 'tr' && tblDepth === 1) {
+          if (!close) row = [];
+          else if (row) {
+            const cells = row.filter((x, i) => !(i === 0 && /^(\d+[.)]?|№|#)$/.test(x))).filter(x => x && !/^[\[\/].*[\]\/]$/.test(x));
+            if (cells.length >= 2) lines.push(cells[0] + '\t' + cells.slice(1).join(', '));
+            else if (cells.length === 1) lines.push(cells[0]);
+            row = null;
+          }
+        }
+        else if (name === 'tc' && tblDepth === 1) {
+          if (!close) cell = []; else if (row && cell) { row.push(cell.join(' ').replace(/\s+/g, ' ').trim()); cell = null; }
+        }
+      }
+      return lines.join('\n');
+    }
+
+    const COURSE_FILE_TYPE = 'english-vocabulary-course';
+    const COURSE_BACKUP_TYPE = 'english-vocabulary-courses';
+    let fileTarget = null;
+
+    function pickFile(courseId) {
+      const input = document.getElementById('file-input');
+      if (input.disabled) return;
+      fileTarget = courseId;
+      input.click();
+    }
+
+    async function onFilePicked(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      const target = fileTarget, currentView = cm;
+      input.value = '';
+      input.disabled = true;
+      flash('Читаем файлы…', true);
+      try {
+        const msgs = []; let ok = 0, lastId = null;
+        for (const f of files) {
+          const r = await importFile(f, target);
+          msgs.push((files.length > 1 ? `«${f.name}»: ` : '') + r.msg);
+          if (r.ok) { ok++; lastId = r.id; }
+        }
+        if (ok) {
+          renderSetupCourses();
+          if (cm === currentView && !document.getElementById('course-modal').classList.contains('hidden')) {
+            if (lastId && (target || files.length === 1)) openCourse(lastId);
+            else renderCourseModal();
+          }
+        }
+        flash(msgs.join('  ·  '), ok === files.length);
+      } finally {
+        input.disabled = false;
+      }
+    }
+
+    function filePanel() {
+      return `<div id="file-panel" class="panel"><div class="lbl">Файлы курсов</div>
+        <div class="text-xs text-slate-400">Загрузите документ Word (.docx), список слов (.txt) или файл, полученный при экспорте курсов. Для списка подойдут строки «word — перевод» или таблица из двух столбцов.</div>
+        <div class="course-actions">
+          <button type="button" class="btn btn-primary" onclick="pickFile(null)">Загрузить файл</button>
+          <button type="button" id="export-all" class="btn btn-ghost" onclick="exportAllCourses()">Экспорт всех курсов</button>
+        </div></div>`;
+    }
+
+    async function importFile(file, targetId) {
+      const ext = file.name.split('.').pop().toLowerCase();
+      let text, courseFile;
+      try {
+        if (ext === 'docx') text = docxXmlToText(await readZipEntry(await file.arrayBuffer(), /^word\/document\d*\.xml$/));
+        else if (ext === 'txt' || ext === 'json') {
+          const bytes = await file.arrayBuffer();
+          text = new TextDecoder().decode(bytes);
+          if (ext === 'json' || /\.course\.txt$/i.test(file.name) || text.trimStart().startsWith('{')) {
+            courseFile = readCourseFile(text);
+          } else if (text.includes('\uFFFD')) {
+            text = new TextDecoder('windows-1251').decode(bytes);
+          }
+        }
+        else if (ext === 'doc') return { ok: false, msg: 'Старый формат .doc не поддерживается — откройте файл в Word и сохраните как .docx' };
+        else return { ok: false, msg: 'Выберите документ .docx, список .txt или файл курса' };
+      } catch (e) {
+        return { ok: false, msg: 'Не удалось прочитать файл: ' + e.message };
+      }
+
+      if (courseFile?.courses) {
+        if (targetId) return { ok: false, msg: 'Чтобы загрузить все курсы из файла, вернитесь в список курсов и нажмите «Загрузить файл».' };
+        return importCourseBackup(courseFile.courses);
+      }
+      const sharedCourse = courseFile?.course;
+      const name = sharedCourse?.name || file.name.replace(/\.[^.]+$/, '').trim().slice(0, 40) || 'Новый курс';
+      const previous = targetId
+        ? store.courses.find(c => c.id === targetId)
+        : store.courses.find(c => c.name.toLowerCase() === name.toLowerCase());
+      if (targetId && !previous) return { ok: false, msg: 'Курс для загрузки был удалён' };
+
+      const course = previous
+        ? { ...previous, words: previous.words.map(w => ({ en: w.en, ru: [...w.ru] })) }
+        : { id: uid(), name, words: [] };
+      const result = sharedCourse ? mergeSharedWords(course, sharedCourse.words) : addLines(course, text);
+      if (!sharedCourse && !result.added && !result.merged) {
+        return { ok: false, msg: 'В файле не найдено слов. Используйте строки «word — перевод» или таблицу из двух столбцов.' };
+      }
+
+      const next = previous
+        ? { ...store, courses: store.courses.map(c => c === previous ? course : c) }
+        : { courses: [...store.courses, course], selected: [...store.selected, course.id] };
+      if (!saveStore(next)) return { ok: false, msg: 'Браузер не смог сохранить курс. Проверьте, доступно ли хранилище сайта.' };
+      store = next;
+
+      const details = [ `Добавлено слов: ${result.added}` ];
+      if (result.merged) details.push(`обновлено слов: ${result.merged}`);
+      if (result.skipped) details.push(`пропущено строк: ${result.skipped}`);
+      return { ok: true, id: course.id, msg: `Курс «${course.name}». ${details.join(', ')}.` };
+    }
+
+    function readCourseFile(text) {
+      let data;
+      try { data = JSON.parse(text); }
+      catch (_) { throw new Error('файл курсов повреждён'); }
+      if (data?.version === 1 && data.type === COURSE_FILE_TYPE) return { course: readCourse(data.course) };
+      if (data?.version === 1 && data.type === COURSE_BACKUP_TYPE && Array.isArray(data.courses)) {
+        return { courses: data.courses.map(readCourse) };
+      }
+      throw new Error('выберите файл, полученный через «Поделиться курсом» или «Экспорт всех курсов»');
+    }
+
+    function readCourse(course) {
+      if (typeof course?.name !== 'string' || !course.name.trim() || !Array.isArray(course.words)) {
+        throw new Error('в файле есть курс без названия или списка слов');
+      }
+      const words = course.words.map(word => {
+        if (typeof word?.en !== 'string' || !word.en.trim() || !Array.isArray(word.ru) ||
+            !word.ru.length || word.ru.some(translation => typeof translation !== 'string' || !translation.trim())) {
+          throw new Error('в файле курса есть слово без перевода');
+        }
+        return { en: word.en.trim(), ru: word.ru.map(translation => translation.trim()) };
+      });
+      return { name: course.name.trim().slice(0, 40), words };
+    }
+
+    function importCourseBackup(courses) {
+      const next = JSON.parse(JSON.stringify(store));
+      const existing = new Map(next.courses.map(course => [course.name.toLowerCase(), course]));
+      let added = 0, merged = 0;
+      for (const incoming of courses) {
+        const key = incoming.name.toLowerCase();
+        const current = existing.get(key);
+        if (current) {
+          mergeSharedWords(current, incoming.words);
+          merged++;
+        } else {
+          const course = { ...incoming, id: uid() };
+          next.courses.push(course);
+          next.selected.push(course.id);
+          existing.set(key, course);
+          added++;
+        }
+      }
+      if (!saveStore(next)) return { ok: false, msg: 'Браузер не смог сохранить курсы. Проверьте, доступно ли хранилище сайта.' };
+      store = next;
+      return { ok: true, msg: `Курсы из файла загружены. Добавлено: ${added}, объединено по названию: ${merged}.` };
+    }
+
+    function mergeSharedWords(course, incoming) {
+      const words = new Map(course.words.map(word => [word.en.toLowerCase(), word]));
+      let added = 0, merged = 0;
+      for (const word of incoming) {
+        const key = word.en.toLowerCase();
+        const existing = words.get(key);
+        if (!existing) {
+          words.set(key, word);
+          course.words.push(word);
+          added++;
+          continue;
+        }
+        const count = existing.ru.length;
+        for (const translation of word.ru) {
+          if (!existing.ru.some(item => norm(item) === norm(translation))) existing.ru.push(translation);
+        }
+        if (existing.ru.length > count) merged++;
+      }
+      return { added, merged };
+    }
+
+    function exportAllCourses() {
+      const courses = store.courses.map(({ name, words }) => ({ name, words }));
+      const data = { type: COURSE_BACKUP_TYPE, version: 1, courses };
+      const file = new File([JSON.stringify(data, null, 2)], 'english-vocabulary-courses.json', { type: 'application/json' });
+      downloadCourseFile(file);
+      flash('Файл со всеми курсами скачан.', true);
+    }
+
+    async function shareCourse(id) {
+      const course = store.courses.find(c => c.id === id);
+      if (!course) return;
+      const payload = { type: COURSE_FILE_TYPE, version: 1, course: { name: course.name, words: course.words } };
+      const name = course.name.replace(/[<>:"/\\|?*\x00-\x1f]/g, '-').trim();
+      const file = new File([JSON.stringify(payload, null, 2)], `course-${name}.course.txt`, { type: 'text/plain' });
+      const shareData = { files: [file] };
+      try {
+        if (navigator.share && navigator.canShare?.(shareData)) {
+          await navigator.share(shareData);
+          return;
+        }
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+
+      downloadCourseFile(file);
+      flash('Файл курса скачан. Его можно прикрепить к сообщению или письму.', true);
+    }
+
+    function downloadCourseFile(file) {
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = file.name;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // ---- Transfer between devices (export / import code) ----
+    function syncPanel() {
+      let h = `<div class="panel"><div class="lbl">Перенос на другое устройство</div>
+        <div class="text-xs text-slate-400">«Экспорт» даёт код со всеми курсами. Отправьте его себе (в мессенджер, заметки) и вставьте в «Импорт» на другом устройстве.</div>
+        <div class="flex gap-2"><button class="btn btn-ghost flex-1" onclick="showSync('export')">Экспорт</button><button class="btn btn-ghost flex-1" onclick="showSync('import')">Импорт</button></div>`;
+      if (cm.sync === 'export') h += `<textarea id="sync-text" class="field" readonly onclick="this.select()">${esc(makeCode())}</textarea><button class="btn btn-primary" onclick="copyCode()">Копировать код</button>`;
+      if (cm.sync === 'import') h += `<textarea id="sync-text" class="field" placeholder="Вставьте код сюда" spellcheck="false" autocapitalize="off"></textarea><button class="btn btn-primary" onclick="importCode()">Загрузить курсы</button>`;
+      return h + `<div id="sync-msg" class="msg"></div></div>`;
+    }
+    function showSync(mode) { cm.sync = cm.sync === mode ? null : mode; renderCourseModal(); }
+    function makeCode() { return btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, courses: store.courses })))); }
+    function copyCode() {
+      const ta = document.getElementById('sync-text');
+      const done = () => flash('Код скопирован', true, 'sync-msg');
+      const fallback = () => { ta.select(); ta.setSelectionRange(0, ta.value.length); try { document.execCommand('copy') ? done() : flash('Выделите код и скопируйте вручную', false, 'sync-msg'); } catch (_) { flash('Выделите код и скопируйте вручную', false, 'sync-msg'); } };
+      try { navigator.clipboard.writeText(ta.value).then(done, fallback); } catch (_) { fallback(); }
+    }
+    function importCode() {
+      const raw = document.getElementById('sync-text').value.trim();
+      let data;
+      try { data = JSON.parse(raw); } catch (_) { try { data = JSON.parse(decodeURIComponent(escape(atob(raw.replace(/\s+/g, ''))))); } catch (__) {} }
+      if (!data || !Array.isArray(data.courses)) return flash('Не удалось прочитать код', false, 'sync-msg');
+      let newCourses = 0, newWords = 0;
+      data.courses.forEach(ic => {
+        if (!ic || typeof ic.name !== 'string' || !Array.isArray(ic.words)) return;
+        let c = store.courses.find(x => x.name.toLowerCase() === ic.name.trim().toLowerCase());
+        if (!c) { c = { id: uid(), name: ic.name.trim().slice(0, 40), words: [] }; store.courses.push(c); store.selected.push(c.id); newCourses++; }
+        ic.words.forEach(iw => {
+          if (!iw || typeof iw.en !== 'string' || !Array.isArray(iw.ru)) return;
+          const ru = iw.ru.map(r => String(r).trim()).filter(Boolean); const en = iw.en.trim();
+          if (!en || !ru.length) return;
+          const w = c.words.find(x => x.en.toLowerCase() === en.toLowerCase());
+          if (!w) { c.words.push({ en, ru }); newWords++; }
+          else ru.forEach(r => { if (!w.ru.some(x => norm(x) === norm(r))) { w.ru.push(r); newWords++; } });
+        });
+      });
+      saveStore(); cm.sync = null; renderCourseModal(); renderSetupCourses();
+      flash(`Загружено: новых курсов — ${newCourses}, новых слов и переводов — ${newWords}`, true);
+    }
+
+    renderSetupCourses();
+
+
+    function selectType(t) {
+      config.type = t;
+      document.querySelectorAll('.btn-type').forEach(b => b.className = "btn-type border-2 border-slate-700 bg-slate-800/50 text-slate-400 rounded-2xl p-4 font-bold text-left transition-all hover:border-slate-600");
+      document.getElementById(`type-${t}`).className = "btn-type border-2 border-indigo-500 bg-indigo-500/20 text-white rounded-2xl p-4 font-bold text-left transition-all";
+    }
+
+    function selectCount(c) {
+      config.count = c;
+      document.getElementById('count-custom').value = '';
+      document.querySelectorAll('.btn-count').forEach(b => {
+        const on = String(b.dataset.count) === String(c);
+        b.className = "btn-count flex-1 py-3 rounded-xl border-2 font-bold text-sm " + (on ? "border-indigo-500 bg-indigo-500/20 text-white" : "border-slate-700 bg-slate-800/50 text-slate-400 hover:border-slate-600");
+      });
+    }
+    function customCount() {
+      const n = parseInt(document.getElementById('count-custom').value, 10);
+      if (!(n >= 1)) return;
+      config.count = n;
+      document.querySelectorAll('.btn-count').forEach(b => b.className = "btn-count flex-1 py-3 rounded-xl border-2 border-slate-700 bg-slate-800/50 text-slate-400 font-bold text-sm hover:border-slate-600");
+    }
+
+    function startTest() {
+      const basePool = getPool();
+      if (!basePool.length) { alert('В выбранных курсах нет слов. Добавьте слова через «Управление».'); return; }
+      session.pool = basePool;
+      const total = config.count === 'all' ? basePool.length : Math.min(config.count, basePool.length);
+      let pool = [...basePool].sort(() => 0.5 - Math.random());
+      session.questions = pool.slice(0, total).map(i => ({ wordData: i, direction: config.type === 'all-mixed' ? (Math.random() > 0.5 ? 'ru-en' : 'en-ru') : config.type }));
+      session.currentIndex = 0; session.score = 0; session.streak = 0; session.maxStreak = 0; session.mistakes = [];
+      screens.setup.classList.add('hidden'); screens.quiz.classList.remove('hidden'); document.getElementById('header-stats').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    // ---- UI polish: streak, toast, confetti ----
+    const calm = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function toast(text) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = text; document.body.appendChild(t); setTimeout(() => t.remove(), 2000); }
+    function confetti(n) {
+      if (calm()) return; const emo = ['🎉', '✨', '⭐', '🔥', '💫', '🎊'];
+      for (let i = 0; i < (n || 40); i++) {
+        const p = document.createElement('span'); p.className = 'confetti'; p.textContent = emo[i % emo.length];
+        p.style.left = Math.random() * 100 + 'vw'; p.style.fontSize = (14 + Math.random() * 18) + 'px';
+        p.style.animationDuration = (1.8 + Math.random() * 1.8) + 's'; p.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(p); setTimeout(() => p.remove(), 4200);
+      }
+    }
+    function updateStreakUI(bump) {
+      const s = session.streak, hot = s >= 3;
+      const num = document.getElementById('stat-streak'), qb = document.getElementById('quiz-streak'), qn = document.getElementById('quiz-streak-n');
+      num.innerText = s; qn.innerText = s;
+      document.getElementById('streak-pill').classList.toggle('hot', hot);
+      qb.classList.toggle('hot', hot); qb.style.visibility = s ? 'visible' : 'hidden';
+      if (bump && s) [num, qn].forEach(e => { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); });
+      if (bump && (s === 3 || (s >= 5 && s % 5 === 0))) toast(`🔥 Серия ${s}! Так держать!`);
+    }
+
+    function renderQuestion(focusAnswer = true) {
+      session.isAnswered = false; const q = session.questions[session.currentIndex];
+      document.getElementById('stat-score').innerText = `${session.score} / ${session.currentIndex}`;
+      updateStreakUI(false);
+      document.getElementById('progress-text').innerText = `Вопрос ${session.currentIndex + 1} из ${session.questions.length}`;
+      document.getElementById('progress-bar').style.width = `${((session.currentIndex + 1) / session.questions.length) * 100}%`;
+      const input = document.getElementById('answer-input'); input.value = ''; input.placeholder = ''; input.disabled = false;
+      if (focusAnswer) input.focus();
+      document.getElementById('feedback-box').classList.add('hidden');
+      document.getElementById('submit-btn').innerHTML = `Проверить`;
+      document.getElementById('word-card').className = "bg-slate-800/70 border border-slate-700 rounded-3xl p-8 backdrop-blur-md shadow-2xl text-center space-y-6 transition-all";
+      
+      if (q.direction === 'ru-en') {
+        document.getElementById('target-word').innerText = q.wordData.ru[0];
+        document.getElementById('question-direction').innerText = "Напишите по-английски:";
+        document.getElementById('word-context').innerText = `Длина слова: ${q.wordData.en.length} букв`;
+        document.getElementById('audio-btn').classList.add('hidden');
+      } else {
+        document.getElementById('target-word').innerText = q.wordData.en;
+        document.getElementById('question-direction').innerText = "Напишите по-русски:";
+        document.getElementById('word-context').innerText = `Синонимов: ${q.wordData.ru.length}`;
+        document.getElementById('audio-btn').classList.remove('hidden');
+      }
+    }
+
+    function handleAnswerSubmit(e) {
+      try { handleAnswerCore(e); }
+      catch (err) {
+        const fb = document.getElementById('feedback-box'); fb.classList.remove('hidden');
+        fb.className = "p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300";
+        document.getElementById('feedback-title').innerHTML = "⚠ Ошибка: " + (err && err.message ? err.message : err);
+      }
+    }
+    function handleAnswerCore(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const inp = document.getElementById('answer-input');
+      if (!session.isAnswered && !inp.value.trim()) {
+        inp.placeholder = 'Сначала введите ответ';
+        inp.classList.add('shake'); setTimeout(() => inp.classList.remove('shake'), 450);
+        inp.focus(); return;
+      }
+      if (session.isAnswered) { session.currentIndex++; if (session.currentIndex < session.questions.length) renderQuestion(); else showResults(); return; }
+      
+      session.isAnswered = true; const userAns = norm(document.getElementById('answer-input').value);
+      const q = session.questions[session.currentIndex]; let isCorrect = false; let alternatives = [];
+
+      if (q.direction === 'ru-en') {
+        // Find all English words in dictionary that share this Russian translation
+        const allCorrectEn = (session.pool || getPool()).filter(i => i.ru.some(r => norm(r) === norm(q.wordData.ru[0]))).map(i => i.en.toLowerCase());
+        isCorrect = allCorrectEn.includes(userAns);
+        alternatives = allCorrectEn.filter(a => a !== userAns);
+      } else {
+        isCorrect = q.wordData.ru.some(r => norm(r) === userAns);
+        alternatives = q.wordData.ru.filter(r => norm(r) !== userAns);
+      }
+
+      const fb = document.getElementById('feedback-box'); fb.classList.remove('hidden');
+      if (isCorrect) {
+        session.score++; session.streak++; session.maxStreak = Math.max(session.streak, session.maxStreak);
+        fb.className = "p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 pop-in";
+        document.getElementById('word-card').classList.add('ok'); updateStreakUI(true);
+        document.getElementById('feedback-title').innerHTML = "✅ Правильно!" + (session.streak >= 2 ? ` <span style="color:#fdba74">🔥 ${session.streak} подряд</span>` : "");
+        document.getElementById('feedback-detail').innerText = alternatives.length ? `Другие варианты: ${alternatives.join(', ')}` : "";
+        if (q.direction === 'en-ru') speakCurrentWord();
+      } else {
+        session.streak = 0; session.mistakes.push({ word: q.wordData, user: userAns });
+        fb.className = "p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 pop-in";
+        const wc = document.getElementById('word-card'); wc.classList.add('bad', 'shake'); setTimeout(() => wc.classList.remove('shake'), 500); updateStreakUI(false);
+        document.getElementById('feedback-title').innerHTML = "❌ Неверно";
+        document.getElementById('feedback-detail').innerText = `Верно: ${q.direction === 'ru-en' ? q.wordData.en : q.wordData.ru.join(', ')}`;
+      }
+      document.getElementById('submit-btn').innerText = "Далее";
+      inp.blur();
+      try { fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_) {}
+    }
+
+    function showResults(celebrate = true) {
+      screens.quiz.classList.add('hidden'); screens.results.classList.remove('hidden');
+      document.getElementById('res-score').innerText = `${session.score} / ${session.questions.length}`;
+      document.getElementById('res-accuracy').innerText = Math.round(session.score / session.questions.length * 100) + '%';
+      document.getElementById('res-streak').innerText = (session.maxStreak >= 3 ? '🔥 ' : '') + session.maxStreak;
+      const acc = session.score / session.questions.length;
+      const t = acc >= 0.9 ? ['🏆', 'Великолепно!'] : acc >= 0.7 ? ['🎉', 'Отличный результат!'] : acc >= 0.5 ? ['👍', 'Неплохо!'] : ['💪', 'Продолжай тренироваться!'];
+      document.getElementById('res-title').innerHTML = `<span class="trophy">${t[0]}</span><br>${t[1]}`;
+      if (celebrate && acc >= 0.7) confetti(acc >= 0.9 ? 60 : 36);
+      const mList = document.getElementById('mistakes-list');
+      if (session.mistakes.length) {
+        document.getElementById('mistakes-container').classList.remove('hidden');
+        mList.innerHTML = session.mistakes.map(m => `<div class="p-2 bg-slate-900 rounded-lg border border-slate-700 text-xs">${esc(m.word.en)} — ${esc(m.word.ru.join(', '))}</div>`).join('');
+      } else document.getElementById('mistakes-container').classList.add('hidden');
+      document.getElementById('retry-btn').classList.toggle('hidden', !session.mistakes.length);
+    }
+
+    function openDictionaryModal() {
+      document.getElementById('dict-modal').classList.remove('hidden');
+      const pool = getPool();
+      document.getElementById('modal-subtitle').innerText = `Всего: ${pool.length} · ${store.courses.filter(c => store.selected.includes(c.id)).map(c => c.name).join(', ')}`;
+      document.getElementById('dict-search').value = '';
+      renderDictionaryList(pool);
+    }
+    document.addEventListener('keydown', e => {
+      if (tourIndex >= 0) return handleTourKeys(e);
+      if (e.key === 'Escape') {
+        closeDictionaryModal();
+        if (!document.getElementById('course-modal').classList.contains('hidden')) closeCourseModal();
+      }
+    });
+    function closeDictionaryModal() { document.getElementById('dict-modal').classList.add('hidden'); }
+    function renderDictionaryList(list) {
+      document.getElementById('dict-list').innerHTML = list.map((i, idx) => `
+        <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-700/60 text-sm flex justify-between items-center">
+          <span><b class="text-indigo-400">${idx+1}.</b> ${esc(i.en)} — ${esc(i.ru.join(', '))}</span>
+          <span class="text-slate-500 cursor-pointer hover:text-indigo-400" data-w="${esc(i.en)}" onclick="speakWordByName(this.dataset.w)">🔊</span>
+        </div>`).join('');
+    }
+    function filterDictionaryModal() {
+      const q = document.getElementById('dict-search').value.toLowerCase();
+      renderDictionaryList(getPool().filter(i => i.en.toLowerCase().includes(q) || i.ru.some(r => r.toLowerCase().includes(q))));
+    }
+    function speakCurrentWord() { speakWordByName(session.questions[session.currentIndex].wordData.en); }
+    function speakWordByName(w) { try { if('speechSynthesis' in window && window.SpeechSynthesisUtterance) { const u = new SpeechSynthesisUtterance(w); u.lang='en-US'; speechSynthesis.speak(u); } } catch (_) {} }
+    function retryMistakes() {
+      const words = session.mistakes.map(m => m.word);
+      session.questions = words.sort(() => 0.5 - Math.random()).map(w => ({ wordData: w, direction: config.type === 'all-mixed' ? (Math.random() > 0.5 ? 'ru-en' : 'en-ru') : config.type }));
+      session.currentIndex = 0; session.score = 0; session.streak = 0; session.maxStreak = 0; session.mistakes = [];
+      screens.results.classList.add('hidden'); screens.quiz.classList.remove('hidden');
+      renderQuestion();
+    }
+    function restartTest() { screens.results.classList.add('hidden'); startTest(); }
+    function showSetup() { screens.quiz.classList.add('hidden'); screens.results.classList.add('hidden'); screens.setup.classList.remove('hidden'); }
+    function confirmExit() { showSetup(); }
+    function giveHint() {
+      const q = session.questions[session.currentIndex]; if (session.isAnswered) return;
+      const a = q.direction === 'ru-en' ? q.wordData.en : q.wordData.ru[0];
+      document.getElementById('answer-input').placeholder = 'Подсказка: ' + a.slice(0, 2) + a.slice(2).replace(/[^ ]/g, ' _').trimEnd();
+    }
+
+    // ================= GUIDED TOUR =================
+    const tourPanel = document.getElementById('tour-panel');
+    const tourSpotlight = document.getElementById('tour-spotlight');
+    const tourBackground = ['trainer-app', 'dict-modal', 'course-modal'].map(id => document.getElementById(id));
+    const tourSteps = [
+      { target: '#course-picker', title: 'Выберите курсы', text: 'Нажмите на нужные курсы, чтобы включить их слова в тренировку. Для первого теста уже доступен основной курс.' },
+      { target: '#direction-picker', title: 'Выберите направление перевода', text: 'Переводите на английский, на русский или тренируйте оба направления вперемешку.' },
+      { target: '#count-picker', title: 'Настройте длину тренировки', text: 'Выберите количество слов или введите своё число. Тест запускается кнопкой «Начать тренировку» ниже.' },
+      { view: 'dictionary', target: '#dict-search', title: 'Посмотрите список слов', text: 'Кнопка «Список слов» вверху открывает словарь выбранных курсов. Ищите слово или перевод, нажмите 🔊 для произношения.' },
+      { view: 'courses', target: '#file-panel', title: 'Загрузите курс из файла', text: 'Откройте «Управление» и нажмите «Загрузить файл». Выберите документ Word, список TXT или файл курса, который вам прислали.' },
+      { view: 'courses', target: '#managed-courses .course-card', title: 'Поделитесь одним курсом', text: 'Нажмите «Поделиться» рядом с нужным курсом. Отправьте файл через меню устройства или прикрепите скачанный файл к сообщению. Получатель сможет загрузить его в «Управлении».' },
+      { view: 'editor', target: '#course-editor', title: 'Добавляйте и редактируйте слова', text: 'Кнопка «Слова» открывает редактор курса. Добавляйте слова по одному, вставляйте списком или загружайте их из файла.' },
+      { view: 'courses', target: '#export-all', title: 'Перенесите все курсы одним файлом', text: 'Нажмите «Экспорт всех курсов». На другом устройстве откройте «Управление» и выберите этот файл через «Загрузить файл».' },
+      { view: 'quiz', target: '#word-card', title: 'Ответьте на вопрос', text: 'Введите перевод и нажмите «Проверить». 💡 откроет подсказку. После проверки нажмите «Далее». Это пример вопроса.' },
+      { view: 'results', target: '#mistakes-container', title: 'Разберите ошибки', text: 'В конце теста вы увидите счёт, точность и список ошибок. «Повторить ошибки» запускает тренировку по этим словам.' }
+    ];
+    let tourIndex = -1, tourTarget = null, tourReturn = null;
+
+    function startTour() {
+      if (tourIndex >= 0) return;
+      tourReturn = {
+        screen: Object.keys(screens).find(name => !screens[name].classList.contains('hidden')),
+        scroll: window.scrollY,
+        score: document.getElementById('stat-score').innerText,
+        quiz: screens.quiz,
+        results: screens.results
+      };
+      for (const name of ['quiz', 'results']) {
+        screens[name] = tourReturn[name].cloneNode(true);
+        tourReturn[name].replaceWith(screens[name]);
+      }
+      tourPanel.classList.remove('hidden');
+      document.body.classList.add('tour-active');
+      tourBackground.forEach(element => { element.inert = true; });
+      window.addEventListener('resize', positionTour);
+      document.addEventListener('scroll', positionTour, true);
+      showTourStep(0);
+    }
+
+    function renderTourExample(view) {
+      const actualSession = session;
+      const word = { en: 'example', ru: ['пример', 'образец'] };
+      const question = { wordData: word, direction: 'en-ru' };
+      session = { questions: [question, question], currentIndex: 0, score: 1, streak: 0, maxStreak: 1, mistakes: [{ word }] };
+      screens.setup.classList.add('hidden');
+      if (view === 'quiz') {
+        screens.quiz.classList.remove('hidden');
+        renderQuestion(false);
+        document.getElementById('stat-score').innerText = '0 / 0';
+      } else {
+        showResults(false);
+      }
+      session = actualSession;
+    }
+
+    function showTourStep(index) {
+      if (index < 0 || index >= tourSteps.length) return;
+      const step = tourSteps[index];
+      tourIndex = index;
+      tourTarget = null;
+      closeDictionaryModal();
+      closeCourseModal();
+      showSetup();
+
+      if (step.view === 'dictionary') openDictionaryModal();
+      if (step.view === 'courses' || step.view === 'editor') openCourseModal();
+      if (step.view === 'editor' && store.courses.length) openCourse(store.courses[0].id);
+      if (step.view === 'quiz' || step.view === 'results') renderTourExample(step.view);
+
+      const title = document.getElementById('tour-title');
+      title.textContent = step.title;
+      document.getElementById('tour-text').textContent = step.text;
+      document.getElementById('tour-counter').textContent = (index + 1) + ' / ' + tourSteps.length;
+      document.getElementById('tour-prev').hidden = index === 0;
+      document.getElementById('tour-next').textContent = index === tourSteps.length - 1 ? 'Готово' : 'Далее';
+      tourTarget = document.querySelector(step.target) || document.getElementById('new-course-name');
+      tourTarget?.scrollIntoView({ block: 'center', inline: 'nearest' });
+      positionTour();
+      title.focus({ preventScroll: true });
+    }
+
+    function positionTour() {
+      if (!tourTarget) return;
+      const rect = tourTarget.getBoundingClientRect();
+      const left = Math.max(2, rect.left - 5), top = Math.max(2, rect.top - 5);
+      const right = Math.min(innerWidth - 2, rect.right + 5), bottom = Math.min(innerHeight - 2, rect.bottom + 5);
+      tourSpotlight.classList.toggle('hidden', right <= left || bottom <= top);
+      Object.assign(tourSpotlight.style, {
+        left: left + 'px', top: top + 'px',
+        width: (right - left) + 'px', height: (bottom - top) + 'px'
+      });
+      tourPanel.classList.toggle('above', top > innerHeight - bottom);
+    }
+
+    function handleTourKeys(event) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        finishTour();
+      }
+      if (event.key === 'Tab') {
+        const buttons = [...tourPanel.querySelectorAll('button:not([hidden])')];
+        const edge = event.shiftKey ? buttons[0] : buttons[buttons.length - 1];
+        if (document.activeElement !== edge && buttons.includes(document.activeElement)) return;
+        event.preventDefault();
+        (event.shiftKey ? buttons[buttons.length - 1] : buttons[0]).focus();
+      }
+    }
+
+    function nextTourStep() {
+      if (tourIndex === tourSteps.length - 1) finishTour();
+      else showTourStep(tourIndex + 1);
+    }
+
+    function finishTour() {
+      if (!tourReturn) return;
+      tourIndex = -1;
+      tourTarget = null;
+      tourPanel.classList.add('hidden');
+      tourSpotlight.classList.add('hidden');
+      document.body.classList.remove('tour-active');
+      tourBackground.forEach(element => { element.inert = false; });
+      window.removeEventListener('resize', positionTour);
+      document.removeEventListener('scroll', positionTour, true);
+      closeDictionaryModal();
+      closeCourseModal();
+      for (const name of ['quiz', 'results']) {
+        screens[name].replaceWith(tourReturn[name]);
+        screens[name] = tourReturn[name];
+      }
+      for (const [name, screen] of Object.entries(screens)) {
+        screen.classList.toggle('hidden', name !== tourReturn.screen);
+      }
+      document.getElementById('stat-score').innerText = tourReturn.score;
+      updateStreakUI(false);
+      window.scrollTo(0, tourReturn.scroll);
+      document.getElementById('tour-open').focus({ preventScroll: true });
+      tourReturn = null;
+    }
+  </script>
+
+</body>
+</html>
